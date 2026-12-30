@@ -1,0 +1,23 @@
+/* corner envelope, sound */
+#hud{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;gap:4px;align-items:flex-start;transition:opacity 1.2s;opacity:0;z-index:60}
+#hud.on{opacity:1}
+#snd{width:44px;height:44px;display:grid;place-items:center;opacity:.8}
+#snd svg{width:22px;overflow:visible}
+#snd[aria-pressed=false] .wv{display:none}
+#snd[aria-pressed=true] .no{display:none}
+#env{width:52px;text-align:center;padding-top:7px}
+#env svg{width:42px;display:block;margin:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));overflow:visible}
+#env.hop svg{animation:hop .7s}
+@keyframes hop{35%{transform:translateY(-6px) rotate(-5deg)}70%{transform:translateY(1px) rotate(2deg)}}
+#count{font:400 20px/1 var(--hand);color:#ffe9bd;opacity:0;transition:opacity .8s;text-shadow:0 1px 5px #000;margin-top:4px}
+#count.on{opacity:1}
+
+/* bookmarks */
+#marks{right:0;top:calc(var(--sh)*.43);transform:translateY(-50%);opacity:0;transition:opacity 1.2s;z-index:55}
+#marks.on{opacity:1}
+#marks button{display:block;width:44px;height:46px;position:relative}
+#marks span{position:absolute;right:-8px;top:7px;width:32px;height:32px;padding:5px 11px 5px 5px;border-radius:3px 0 0 3px;background:#8b7a5c;color:#2a1c1c;transition:right .7s,background .9s,width .7s;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+#marks button:disabled{cursor:default}
+#marks button:disabled span{background:#4b4550;color:#a89d99}
+#marks [aria-current] span{right:0;background:#ecca8a;width:36px}
+#marks svg{width:17px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

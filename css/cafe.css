@@ -1,0 +1,19 @@
+/* opening words */
+#words{left:0;right:0;top:calc(var(--sh)*.17);text-align:center;font:400 clamp(46px,14.4vw,120px)/.92 var(--hand);pointer-events:none}
+#words span{display:inline-block;color:rgba(255,226,166,.0);transition:color .5s,text-shadow 1.2s,opacity 1s;white-space:pre}
+#words.lit span{color:#ffeec9;text-shadow:0 0 14px rgba(255,190,100,.75),0 0 46px rgba(255,150,70,.5)}
+#words.soft span{color:rgba(255,232,190,.62);text-shadow:0 0 18px rgba(255,180,90,.28)}
+#words .ln{display:block}
+#hint{left:0;right:0;top:calc(var(--sh)*.925);text-align:center;font:400 clamp(20px,5.2vw,25px)/1.1 var(--hand);color:#f3dcb4;opacity:0;transition:opacity 2s;pointer-events:none;padding:0 16px}
+#hint.on{opacity:1}
+
+/* table things */
+#items{inset:0;pointer-events:none}
+#items svg{position:absolute;overflow:visible}
+#cat{pointer-events:auto;cursor:pointer}
+#cat .breath{transform-origin:80px 100px;animation:breath 4.6s ease-in-out infinite}
+#cat .ear{transform-box:fill-box;transform-origin:50% 100%}
+#cat.stir .ear{animation:ear .5s 2}
+@keyframes breath{50%{transform:scale(1.012,1.035)}}
+@keyframes ear{40%{transform:rotate(-14deg) scaleY(.9)}}
+#dim{inset:0;background:radial-gradient(ellipse 75% 60% at 50% 45%,rgba(8,8,18,.12),rgba(6,6,16,.86));pointer-events:none}

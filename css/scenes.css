@@ -1,0 +1,35 @@
+/* living scene */
+#wrap{top:0;left:0;width:100%;height:100%;transform-origin:0 0;visibility:hidden;will-change:transform,opacity}
+#wrap canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+#old{opacity:0}
+#old.go{animation:oldout .9s linear}
+@keyframes oldout{from{opacity:1}to{opacity:0}}
+#scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(7,8,18,.72) 62%,rgba(7,8,18,.82))}
+.land #scrim{background:radial-gradient(ellipse 34% 48% at 74% 50%,rgba(7,8,18,.82),rgba(7,8,18,.55) 60%,transparent)}
+
+/* poems */
+#poems{top:0;left:0;right:0;height:var(--sh);pointer-events:none}
+.poem{position:absolute;inset:0;visibility:hidden}
+.poem p{position:absolute;left:7vw;right:14px;top:63%;font-size:clamp(15.5px,4.75vw,25px);line-height:1.76;color:#fbf2df;text-shadow:0 1px 10px rgba(5,6,14,.9);opacity:0;transform:translateY(16px);transition:opacity .8s,transform 1.4s}
+.poem p.past{transform:translateY(-16px)}
+.poem p.now{opacity:1;transform:none}
+.poem p span{display:block;opacity:0;transform:translateY(7px);transition:opacity 1.3s,transform 1.6s}
+.poem p span.on{opacity:1;transform:none}
+.land .poem p{left:58vw;right:5vw;top:50%;margin-top:-3.44em;font-size:clamp(17px,min(1.95vw,4.6vh),31px)}
+
+/* hidden pieces */
+.piece{left:0;top:0;min-width:44px;min-height:44px;padding:8px;display:grid;place-items:center;visibility:hidden;font:400 max(15px,calc(var(--s)*.134))/1 var(--hand);white-space:nowrap}
+.piece i{font-style:normal;display:block;animation:glow 3.4s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,224,160,.35))}50%{filter:drop-shadow(0 0 10px rgba(255,224,160,.95))}}
+.p0 i{background:#f3e8cd;color:#33253f;padding:6px 10px 5px;clip-path:none;border-radius:1px}
+.p1 i{color:#ecd9c4;letter-spacing:.5px;text-shadow:0 1px 0 rgba(40,14,8,.9)}
+.p2 i{color:#dfe8ff;position:relative;font-size:max(17px,calc(var(--s)*.146))}
+.p2 svg{position:absolute;left:-14px;top:-24px;width:calc(100% + 28px);height:66px;overflow:visible}
+.p3 i{color:#5a2f12;text-align:center;line-height:.95;font-size:max(13px,calc(var(--s)*.12))}
+.p4{perspective:300px}
+.p4 i{animation:none;position:relative;width:calc(var(--s)*.47);height:calc(var(--s)*.23);transform-style:preserve-3d;transition:transform 2.2s;transform:rotateY(0)}
+.p4.flip i{transform:rotateY(180deg)}
+.p4 b{font-weight:400;position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px;background:#d9667a;box-shadow:inset 0 -4px 0 rgba(90,16,40,.3),inset 0 2px 0 rgba(255,220,220,.35),0 0 14px rgba(255,224,170,.65)}
+.p4 b+b{transform:rotateY(180deg);background:#f0a9ae;color:#4b1a2c}
+.p5 i{color:#ffeec9;font-size:29px!important}
+.fly{position:absolute;z-index:80;font:400 21px/1 var(--hand);white-space:nowrap;color:#fff0cd;text-shadow:0 0 12px rgba(255,200,110,.9);pointer-events:none;left:0;top:0}
