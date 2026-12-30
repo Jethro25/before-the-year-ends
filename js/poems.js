@@ -1,0 +1,144 @@
+'use strict';
+
+/* poems */
+const ENTRIES = [
+{key:'ocean',mark:'The Ocean',title:'The Ocean.',mat:'Glass, salt water, years.',note:"I had so much love saved up that I was scared it would drown you.",poem:
+`I kept an ocean in a jar
+and screwed the lid down, year by year.
+I learned to love you from afar,
+and now you're here. And now you're here.
+
+I have enough to last us two.
+I never doubted that I could.
+I'm scared of what the waves would do.
+I'm scared they'd take you where you stood.
+
+What if I open it too wide?
+What if you only asked for rain?
+I've seen what happens with the tide.
+It takes the shore, then comes again.
+
+So let me pour it glass by glass,
+and tell me when you've had your fill.
+And if a hundred years should pass,
+I'll have an ocean for you still.`},
+{key:'wall',mark:'The Wall',title:'The Wall.',mat:'Brick, vine, patience.',note:"Your walls were high. I never wanted to break them. I just wanted to be there if you opened the door.",poem:
+`Your wall is high. I know it's high.
+I didn't bring a rope or stone.
+I only like to pass on by
+and sit beside it on my own.
+
+You built it well. You had to, then.
+I know what weather made it grow.
+I'll come tomorrow, come again,
+with nothing in my hands to throw.
+
+But there's a door behind the vine.
+It only opens from your side.
+The key was never one of mine,
+so take your time. It's yours. Decide.
+
+I'm early. I was early too
+the day before, the day before.
+I'm proud of everything you do,
+with or without an open door.`},
+{key:'space',mark:'The Moon',title:'The Moon.',mat:'Dust, distance, silence.',note:"There was so much I wanted to say back. I never found the words.",poem:
+`You sent your words like burning stones.
+They lit the sky, then turned to dust.
+I knew you threw them all alone
+to save me from the two of us.
+
+I would have fought. I had no air.
+I'd spun all night inside my head,
+a little ship gone who knows where,
+with every warning light on red.
+
+You never had to love me too,
+or turn your world to circle mine.
+I'd be the moon that stays by you
+and asks for nothing but your shine.
+
+And when the light came, slow, to you,
+I'd watch you from the dark and glow.
+But space is quiet through and through.
+I said it all. You'll never know.`},
+{key:'house',mark:'The House',title:'The House.',mat:'Lights left on, one locked door.',note:"I lost people I loved and told everyone I was okay. I saw your friend once. I almost asked how you were.",poem:
+`The months went by like passing trains
+and took the ones I loved away.
+I stood there dry in all that rain
+and told them all I was okay.
+
+I left on every light I had
+so no one saw the rooms were bare.
+They said, "You're strong," and I was glad
+they never asked who lived in there.
+
+But there was one door I kept locked,
+and your name lived behind the wood.
+Some nights I swore I heard you knock.
+Some nights I wished too much you would.
+
+I could have run to you by dawn,
+but I was storm, and you had sun.
+I'd only drag the thunder on
+to skies you'd fought so hard and won.
+
+I saw your friend across the street.
+My question rose, then turned to stone.
+I swallowed it. I moved my feet.
+I carried it the whole way home.
+
+So shine, wherever you may be.
+I'll ask the moon and not your friend.
+And if it tells me you are free,
+I'll sleep tonight. I won't pretend.`},
+{key:'flower',mark:'The Flower',title:'The Flower.',mat:'Toy bricks and patience. On loan.',note:"We built a flower together once. You still have it. I kept the rest.",poem:
+`We built a flower, piece by piece,
+and you're the one who took it home.
+It never needed rain or bees.
+It never minds being alone.
+
+I wonder if it's on your shelf
+or in a box, or thrown away.
+You kept the flower for yourself.
+I kept the love. It's here to stay.
+
+I didn't know, but I know now
+that this was love, and always was.
+It hurts to carry. Still, somehow,
+I carry it, and just because.
+
+You were never broken, you know.
+No missing piece, no part to mend.
+And even when you told me, "Go,"
+I wished you well until the end.
+
+If you had let me, I'd have stayed.`},
+{key:'send',mark:'Send',title:'Send.',mat:'One button, almost two years.',note:"It was 3 a.m. and I was too scared to press send. I needed a countdown to shut down my laptop first, so I couldn't sit there waiting for your reply. Then I pressed it. I'm glad I did.",poem:
+`It's three a.m. The words are done.
+One button, and I'm terrified.
+I want to press it, then to run
+and find a place where I can hide.
+
+Almost two years of things to say
+came down to asking for a walk.
+I told you it would be okay
+if you would rather we not talk.
+
+I set a countdown, ten to black,
+so once I knew that it was sent,
+I couldn't try to take it back
+or sit there wondering how it went.
+
+I'd been the ocean, been the moon,
+the house with every light left on.
+I'd rather say hi late than soon
+be sorry that the chance was gone.
+
+So here I am. No metaphor.
+No moon, no house, no clever line.
+Just someone standing at your door
+who typed it out and hopes you're fine.
+
+Hi, I'm Jethro.`}];
+const PIECES = ["I'm really glad","I said hi","before the year ended.","Thank you for giving me","a chance","to talk to you again."];
