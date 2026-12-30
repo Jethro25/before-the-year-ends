@@ -45,7 +45,7 @@ const leaves=ENTRIES.map((e,i)=>{
    <div class="smudge" style="left:${10+i*13%60}%;top:${50+i*17%38}%;width:${34+i*5}px;height:${18+i*3}px;rotate:${i*37}deg"></div>
    <div class="smudge" style="right:${6+i*7%30}%;top:${3+i*29%80}%;width:17px;height:14px"></div>`+
    (i<5?`<div class="photo"><canvas></canvas><div class="tape"></div><div class="tape"></div><div class="tape"></div><div class="tape"></div></div>
-   <div class="plaque"><h3>${e.title}</h3><p class="m">${e.mat}</p><p class="n">${e.note}</p></div>${pressed(i)}`:'<div class="tape" style="left:-16px;top:14px;rotate:-40deg"></div><div class="tape" style="right:-16px;bottom:14px;rotate:-40deg"></div>');
+   <div class="plaque"><h3>${e.title}</h3><p class="d">${e.date}</p><p class="m">${e.mat}</p><p class="n">${e.note}</p></div>${pressed(i)}`:'<div class="tape" style="left:-16px;top:14px;rotate:-40deg"></div><div class="tape" style="right:-16px;bottom:14px;rotate:-40deg"></div>');
   b.innerHTML=`<div class="ring" style="left:${RINGS[i][0]};top:${RINGS[i][1]};opacity:.4"></div><div class="smudge" style="left:${20+i*11}%;top:${20+i*12}%;width:50px;height:24px;rotate:${i*50}deg"></div>`;
   return {el:L,f,b,sh:el('div','sh',L),cv:L.querySelector('canvas'),plaque:L.querySelector('.plaque'),flower:L.querySelector('.pressed'),snap:''};
 });
@@ -84,4 +84,4 @@ const marks=ENTRIES.map((e,i)=>{
   b.innerHTML='<span>'+icon(e.key)+'</span>'; b.onclick=()=>jump(i); return b;
 });
 const sendPlaque=el('div','plaque',$('#send'));
-sendPlaque.innerHTML=`<h3>${ENTRIES[5].title}</h3><p class="m">${ENTRIES[5].mat}</p><p class="n">${ENTRIES[5].note}</p>`;
+sendPlaque.innerHTML=`<h3>${ENTRIES[5].title}</h3><p class="d">${ENTRIES[5].date}</p><p class="m">${ENTRIES[5].mat}</p><p class="n">${ENTRIES[5].note}</p>`;

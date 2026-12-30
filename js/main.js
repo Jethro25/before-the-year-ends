@@ -63,6 +63,6 @@ function frame(now){
 history.scrollRestoration='manual'; scrollTo(0,0);
 /* tap to open, music starts here */
 document.documentElement.style.overflow='hidden';
-$('#gate').onclick=e=>{ if(begun) return; begun=true; const g=e.currentTarget; g.classList.add('gone'); setTimeout(()=>g.remove(),1500); document.documentElement.style.overflow=''; Sound.start(); lastMix=-9; };
+$('#gate').onclick=e=>{ if(begun) return; begun=true; const g=e.currentTarget; g.classList.add('gone'); setTimeout(()=>g.remove(),2700); document.documentElement.style.overflow=''; Sound.start(); lastMix=-9; };
 const begin=()=>{ layout(true); addEventListener('resize',()=>{ layout(); pieces.forEach(p=>p.w=0); }); document.fonts&&document.fonts.ready.then(()=>pieces.forEach(p=>p.w=0)); requestAnimationFrame(t=>{ last=t; requestAnimationFrame(frame); }); };
 begin();

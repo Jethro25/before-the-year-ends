@@ -5,14 +5,14 @@ const book=$('#collection');
 function openBook(){
   if(!book.firstChild){
     const box=el('div','in',book);
-    box.innerHTML='<header><h2>Before the year ends</h2><p>all of it, in one place</p></header>';
+    box.innerHTML='<header><h2>Before the year ends</h2><p>all of it, in one place</p></header>'; box.firstChild.prepend(vinylButton());
     ENTRIES.forEach((e,i)=>{
       const a=el('article','',box);
       if(i<5){ /* picture */
         const f=el('div','photo',a),c=el('canvas','',f),q=crop().f; for(let k=0;k<4;k++) el('i','tape',f);
         c.width=Math.round(q.w*DPR); c.height=Math.round(q.h*DPR); c.setAttribute('aria-hidden','true'); shot(i,poems[i].n,c);
       }
-      el('h3','',a).textContent=e.title; el('p','m',a).textContent=e.mat;
+      el('h3','',a).textContent=e.title; el('p','d',a).textContent=e.date; el('p','m',a).textContent=e.mat;
       const t=i===5?el('div','msg',a):a;
       e.poem.split('\n\n').forEach(s=>{ el('p','s',t).textContent=s; });
       const n=el('p','n',a); n.textContent=e.note; el('i','tape',n);

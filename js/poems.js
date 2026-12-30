@@ -2,7 +2,7 @@
 
 /* poems */
 const ENTRIES = [
-{key:'ocean',mark:'The Ocean',title:'The Ocean.',mat:'Glass, salt water, years.',note:"I had so much appreciation saved up that I was scared it would drown you.",poem:
+{key:'ocean',date:'December 2024',mark:'The Ocean',title:'The Ocean.',mat:'Glass, salt water, years.',note:"I had so much appreciation saved up that I was scared it would drown you.",poem:
 `I kept an ocean in a jar
 and screwed the lid down, year by year,
 appreciating from afar,
@@ -22,7 +22,7 @@ So let me pour it glass by glass,
 and tell me when you've had your fill.
 And if a hundred years should pass,
 I'll have an ocean for you still.`},
-{key:'wall',mark:'The Wall',title:'The Wall.',mat:'Brick, vine, patience.',note:"Your walls were high. I never wanted to break them. I just wanted to be there if you opened the door.",poem:
+{key:'wall',date:'January 22, 2025',mark:'The Wall',title:'The Wall.',mat:'Brick, vine, patience.',note:"Your walls were high. I never wanted to break them. I just wanted to be there if you opened the door.",poem:
 `Your wall is high. I know it's high.
 I didn't bring a rope or stone.
 I only like to pass on by
@@ -42,7 +42,7 @@ I'm early. I was early too
 the day before, the day before.
 I'm proud of everything you do,
 with or without an open door.`},
-{key:'space',mark:'The Moon',title:'The Moon.',mat:'Dust, distance, silence.',note:"There was so much I wanted to say back. I never found the words.",poem:
+{key:'space',date:'May 12, 2025',mark:'The Moon',title:'The Moon.',mat:'Dust, distance, silence.',note:"There was so much I wanted to say back. I never found the words.",poem:
 `You sent your words like burning stones.
 They lit the sky, then turned to dust.
 I knew you threw them all alone
@@ -62,7 +62,7 @@ And when the light came, slow, to you,
 I'd watch you from the dark and glow.
 But space is quiet through and through.
 I said it all. You'll never know.`},
-{key:'house',mark:'The House',title:'The House.',mat:'Lights left on, one locked door.',note:"I lost people I loved and told everyone I was okay. I saw your friend once. I almost asked how you were.",poem:
+{key:'house',date:'August 7, 2025',mark:'The House',title:'The House.',mat:'Lights left on, one locked door.',note:"I lost people I loved and told everyone I was okay. I saw your friend once. I almost asked how you were.",poem:
 `The months went by like passing trains
 and took the ones I loved away.
 I stood there dry in all that rain
@@ -92,7 +92,7 @@ So shine, wherever you may be.
 I'll ask the moon and not your friend.
 And if it tells me you are free,
 I'll sleep tonight. I won't pretend.`},
-{key:'flower',mark:'The Flower',title:'The Flower.',mat:'Toy bricks and patience. On loan.',note:"We built a flower together once. You still have it. I kept the rest.",poem:
+{key:'flower',date:'April 23, 2025',mark:'The Flower',title:'The Flower.',mat:'Toy bricks and patience. On loan.',note:"We built a flower together once. You still have it. I kept the rest.",poem:
 `We built a flower, piece by piece,
 and you're the one who took it home.
 It never needed rain or bees.
@@ -114,7 +114,7 @@ And even when you told me, "Go,"
 I wished you well until the end.
 
 If you had let me, I'd have stayed.`},
-{key:'send',mark:'Send',title:'Send.',mat:'One button, almost two years.',note:"It was 3 a.m. and I was too scared to press send. I needed a countdown to shut down my laptop first, so I couldn't sit there waiting for your reply. Then I pressed it. I'm glad I did.",poem:
+{key:'send',date:'December 23, 2026',mark:'Send',title:'Send.',mat:'One button, almost two years.',note:"It was 3 a.m. and I was too scared to press send. I needed a countdown to shut down my laptop first, so I couldn't sit there waiting for your reply. Then I pressed it. I'm glad I did.",poem:
 `It's three a.m. The words are done.
 One button, and I'm terrified.
 I want to press it, then to run
