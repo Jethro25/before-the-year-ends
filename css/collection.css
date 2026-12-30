@@ -1,0 +1,42 @@
+/* tap to open */
+#gate{inset:0;width:100%;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(ellipse at 50% 45%,rgba(10,12,23,.72),rgba(6,7,15,.95));color:var(--glow);transition:opacity 1.3s}
+#gate.gone{opacity:0;pointer-events:none}
+#gate svg{width:62px;fill:none;stroke:#e6c88f;stroke-width:1.1;opacity:.85;margin-bottom:8px}
+#gate b{font:400 clamp(44px,13vw,64px)/1 var(--hand);text-shadow:0 0 22px rgba(255,200,120,.55)}
+#gate span{font:400 21px/1.2 var(--poem);color:var(--cream);margin-top:8px;animation:gate 2.8s ease-in-out infinite}
+#gate i{font:italic 400 15.5px/1.2 var(--poem);color:#b9ae9c;margin-top:4px}
+@keyframes gate{50%{opacity:.45}}
+
+/* buttons after the letter */
+#after{z-index:4;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;padding:0 12px;opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 1.4s}
+#after.on{opacity:1;visibility:visible}
+#after button,#collection .foot button{min-height:46px;padding:9px clamp(11px,3.4vw,18px) 8px;white-space:nowrap;font:400 clamp(18px,5.6vw,23px)/1 var(--hand);color:#33253f;background:var(--ptex),#f0e3c4;border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.5);transition:transform .3s}
+#after button:first-child{rotate:-1.2deg}
+#after button:last-child{rotate:1deg}
+#after button:hover,#collection .foot button:hover{transform:translateY(-2px)}
+
+/* all poems */
+#collection{inset:0;z-index:58;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse 90% 50% at 50% 0,rgba(255,186,104,.16),transparent),linear-gradient(#2c1a13,#1b100d);opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s;outline:0}
+#collection.on{opacity:1;visibility:visible}
+#collection .in{max-width:620px;margin:auto;padding:calc(74px + env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom))}
+#collection header{text-align:center;margin-bottom:34px}
+#collection h2{font:400 clamp(32px,9vw,46px)/1.08 var(--print);color:#e6c88f}
+#collection header p{font:400 24px/1.1 var(--hand);color:#d9c7a4;margin-top:8px}
+#collection article{position:relative;margin:0 0 42px;padding:28px clamp(16px,5.4vw,30px) 26px;color:#2b2025;background:var(--ptex),radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(116,78,36,.26)),#e6d8b6;border-radius:3px;box-shadow:0 14px 32px rgba(0,0,0,.5)}
+#collection article:nth-of-type(odd){rotate:-.5deg}
+#collection article:nth-of-type(even){rotate:.5deg}
+#collection .photo{position:relative;left:auto;top:auto;width:100%;height:auto;margin-bottom:20px}
+#collection .photo canvas{display:block;height:auto}
+#collection h3{font:400 30px/1.1 var(--print)}
+#collection .m{font:italic 400 17px/1.3 var(--poem);color:#5a4640;margin:3px 0 18px}
+#collection .s{font:400 clamp(13.5px,4.2vw,20px)/1.6 var(--poem);white-space:pre-line;margin-bottom:1.05em}
+#collection .n{position:relative;margin:24px -6px 0;padding:14px 16px 12px;background:#f6eed9;border:1px solid rgba(90,62,30,.2);box-shadow:0 2px 5px rgba(50,28,8,.35);font:400 24px/1.08 var(--hand);color:#33253f;rotate:-.8deg}
+#collection .n .tape{left:50%;top:-10px;margin-left:-26px}
+#collection .msg{margin:0 -6px;padding:18px 18px 4px;border-radius:22px 22px 6px 22px;color:#fff;background:linear-gradient(170deg,#8a38cf,#4353d8)}
+#collection .last{text-align:center;font:400 clamp(28px,8vw,36px)/1.1 var(--hand);color:var(--glow);text-shadow:0 0 18px rgba(255,200,120,.4);margin:8px 0 28px}
+#collection .foot{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+body.reading #env{display:none}
+body.reading #snd{background:rgba(27,16,13,.82);border-radius:50%;opacity:1}
+.short #after button{min-height:40px;font-size:20px}
+@media (prefers-reduced-motion:reduce){#gate span{animation:none}}
+.short #more{top:calc(var(--sh) - 66px)}
