@@ -2,7 +2,7 @@
 
 /* poems */
 const ENTRIES = [
-{key:'ocean',date:'December 2024',mark:'The Ocean',title:'The Ocean.',mat:'Glass, salt water, years.',note:"I had so much appreciation saved up that I was scared it would drown you.",poem:
+{key:'ocean',date:'December 28, 2024',mark:'The Ocean',title:'The Ocean.',mat:'Glass, salt water, years.',note:"I had so much appreciation saved up that I was scared it would drown you.",poem:
 `I kept an ocean in a jar
 and screwed the lid down, year by year,
 appreciating from afar,
