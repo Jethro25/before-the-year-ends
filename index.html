@@ -24,6 +24,7 @@ addEventListener('error',e=>{
 <link rel="stylesheet" href="css/corner.css">
 <link rel="stylesheet" href="css/send.css">
 <link rel="stylesheet" href="css/ending.css">
+<link rel="stylesheet" href="css/collection.css">
 <link rel="stylesheet" href="css/screens.css">
 </head>
 <body>
@@ -51,8 +52,9 @@ addEventListener('error',e=>{
       <div id="who"><svg class="ic back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg><span id="pic" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#f3dfc6"/><circle cx="20" cy="21" r="13" fill="#d99a55"/><path d="M20 21q3-3 5 1t-6 5-8-7 10-8 11 9-6 12" fill="none" stroke="#8d4f22" stroke-width="2.4" stroke-linecap="round"/><path d="M12 14q6-5 13-2M10 26q3 6 9 6" fill="none" stroke="#fff6e8" stroke-width="2.4" stroke-linecap="round"/></svg></span><b>cinamon powder addict</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 4 5c0 8 7 15 15 15l2-2-4-4-3 1.500q-4-2-5.500-5.500L10 7z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></svg></div>
       <div id="chat"></div>
       <div id="box"><div id="typed" aria-hidden="true"></div></div>
-      <div id="sendrow"><button id="go" disabled>Send<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-7 18-3-7z M11 14 21 3"/></svg></button></div>
+      <div id="sendrow"><span id="again">scroll the message to read it again</span><button id="go" disabled>Send<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-7 18-3-7z M11 14 21 3"/></svg></button></div>
     </div></div>
+    <button id="more">tap to continue</button>
   </section>
   <div id="pieces"></div>
   <!-- ending -->
@@ -62,14 +64,19 @@ addEventListener('error',e=>{
     <svg id="flap" viewBox="0 0 170 112"><path d="M0 0H170L85 66z" fill="#d6ba85" stroke="#9b7b49"/></svg>
     <svg viewBox="0 0 170 112"><path d="M0 0 85 62 170 0V112H0z" fill="#e2c997" stroke="#a78754"/><path d="M0 112 68 50M170 112 102 50" stroke="#b59562" fill="none"/></svg>
   </div>
+  <div id="after"><button id="readall">read all the poems</button><button class="restart">back to the start</button></div>
   <div id="veil"></div>
   <!-- corner -->
   <nav id="marks" aria-label="Entries"></nav>
   <div id="hud">
-    <button id="snd" aria-pressed="false" aria-label="Ambient sound"><svg viewBox="0 0 24 24" fill="none" stroke="#f3dcb4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5v5h4l5 4v-13l-5 4z"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="no" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+    <button id="snd" aria-pressed="true" aria-label="Music and sound"><svg viewBox="0 0 24 24" fill="none" stroke="#f3dcb4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5v5h4l5 4v-13l-5 4z"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="no" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
     <div id="env"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M1 1H41V27H1z" fill="#e2c997" stroke="#8d6f41"/><path d="m1 1 20 15L41 1M1 27l15-14M41 27 26 13" fill="none" stroke="#8d6f41"/></svg><div id="count" role="status"></div></div>
   </div>
   <div id="grain"></div>
+  <!-- all poems -->
+  <div id="collection" role="dialog" aria-label="All the poems" tabindex="-1"></div>
+  <!-- tap to open -->
+  <button id="gate"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38V18M20 30q8 0 10-7-9 0-10 7M20 26q-8 0-10-7 9 0 10 7"/><circle cx="20" cy="11" r="3"/><path d="M20 8q-4-6 0-6t0 6M20 14q-4 6 0 6t0-6M17 11q-6-4-6 0t6 0M23 11q6-4 6 0t-6 0"/></svg><b>for Katrina</b><span>tap to open</span><i>best with the sound on</i></button>
 </main>
 
 <script src="js/poems.js"></script>
@@ -86,6 +93,7 @@ addEventListener('error',e=>{
 <script src="js/pages.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/pieces.js"></script>
+<script src="js/collection.js"></script>
 <script src="js/send.js"></script>
 <script src="js/main.js"></script>
 </body>
