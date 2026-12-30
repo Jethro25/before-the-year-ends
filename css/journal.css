@@ -31,6 +31,7 @@
 .plaque.on{opacity:1;transform:none}
 .leaf .plaque{position:absolute;left:7%;top:55%;width:63%}
 .plaque h3{font:400 20px/1.1 var(--print)}
+.plaque .d{font:400 17px/1.1 var(--hand);color:#8a4a55;margin-top:2px}
 .plaque .m{font:italic 400 14.5px/1.25 var(--poem);color:#5a4640;margin:3px 0 7px}
 .plaque .n{font:400 20.5px/1.02 var(--hand);color:#33253f}
 .pressed{position:absolute;right:3%;bottom:4%;width:27%;height:42%;opacity:0;transform:scale(1.14) rotate(5deg);transition:opacity 1.6s .7s,transform 1.6s .7s;overflow:visible}

@@ -8,6 +8,7 @@ body.short #marks{top:58%}
 .tiny .photo{height:36%}
 .tiny .plaque{padding:8px 10px}
 .tiny .leaf .plaque{top:46%;width:66%}
+.tiny .plaque .d,.short .plaque .d{font-size:15px;margin-top:0}
 .tiny .plaque h3{font-size:17px}.tiny .plaque .m{font-size:12.5px;margin:2px 0 4px}.tiny .plaque .n{font-size:17px}
 .tiny .pressed{height:36%;bottom:14%}
 .short .plaque{padding:6px 9px}

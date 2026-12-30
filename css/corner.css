@@ -1,10 +1,8 @@
 /* corner envelope, sound */
 #hud{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;gap:4px;align-items:flex-start;transition:opacity 1.2s;opacity:0;z-index:60}
 #hud.on{opacity:1}
-#snd{width:44px;height:44px;display:grid;place-items:center;opacity:.8}
-#snd svg{width:22px;overflow:visible}
-#snd[aria-pressed=false] .wv{display:none}
-#snd[aria-pressed=true] .no{display:none}
+#snd{width:50px;height:50px;display:grid;place-items:center}
+#snd .vinyl{width:44px}
 #env{width:52px;text-align:center;padding-top:7px}
 #env svg{width:42px;display:block;margin:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));overflow:visible}
 #env.hop svg{animation:hop .7s}
