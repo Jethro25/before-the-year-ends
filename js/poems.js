@@ -62,36 +62,31 @@ And when the light came, slow, to you,
 I'd watch you from the dark and glow.
 But space is quiet through and through.
 I said it all. You'll never know.`},
-{key:'house',date:'August 7, 2025',mark:'The House',title:'The House.',mat:'Lights left on, one locked door.',note:"I lost people I loved and told everyone I was okay. I saw your friend once. I almost asked how you were.",poem:
-`The months went by like passing trains
-and took the ones I loved away.
-I stood there dry in all that rain
-and told them all I was okay.
+{key:'house',date:'August 7, 2025',mark:'The House',title:'The House.',mat:'Lights left on, one locked door.',note:"I lost my lola, and I told everyone I was okay. I missed you, but I didn't want to pull you back down. I saw your friend once. I almost asked how you were.",poem:
+`The months went by without a sound.
+That year, my lola passed away.
+I felt nothing. They gathered round.
+I told them all I was okay.
 
-I left on every light I had
-so no one saw the rooms were bare.
-They said, "You're strong," and I was glad
-they never asked who lived in there.
+I was a house with all lights on,
+so no one saw how dark it got.
+They told me I was good and strong.
+I let them think so. I was not.
 
-But there was one door I kept locked,
-and your name lived behind the wood.
-Some nights I swore I heard you knock.
-Some nights I wished too much you would.
+I missed you, and I stayed away.
+You'd only just begun to heal.
+I didn't want to come and weigh
+you down with all I couldn't feel.
 
-I could have run to you by dawn,
-but I was storm, and you had sun.
-I'd only drag the thunder on
-to skies you'd fought so hard and won.
+One day I saw a friend of yours.
+I nearly asked how you had been.
+But I'd already closed those doors,
+so I just smiled, and held it in.
 
-I saw your friend across the street.
-My question rose, then turned to stone.
-I swallowed it. I moved my feet.
-I carried it the whole way home.
-
-So shine, wherever you may be.
-I'll ask the moon and not your friend.
-And if it tells me you are free,
-I'll sleep tonight. I won't pretend.`},
+And I just hoped, the whole way home,
+that you were better, safe, and free,
+and standing stronger on your own,
+the way I knew you'd always be.`},
 {key:'flower',date:'April 23, 2025',mark:'The Flower',title:'The Flower.',mat:'Toy bricks and patience. On loan.',note:"We built a flower together once. You still have it. I kept the rest.",poem:
 `We built a flower, piece by piece,
 and you're the one who took it home.
