@@ -2,10 +2,10 @@
 
 /* poems */
 const ENTRIES = [
-{key:'ocean',mark:'The Ocean',title:'The Ocean.',mat:'Glass, salt water, years.',note:"I had so much love saved up that I was scared it would drown you.",poem:
+{key:'ocean',mark:'The Ocean',title:'The Ocean.',mat:'Glass, salt water, years.',note:"I had so much appreciation saved up that I was scared it would drown you.",poem:
 `I kept an ocean in a jar
-and screwed the lid down, year by year.
-I learned to love you from afar,
+and screwed the lid down, year by year,
+appreciating from afar,
 and now you're here. And now you're here.
 
 I have enough to last us two.
@@ -53,7 +53,7 @@ I'd spun all night inside my head,
 a little ship gone who knows where,
 with every warning light on red.
 
-You never had to love me too,
+You never had to feel it too,
 or turn your world to circle mine.
 I'd be the moon that stays by you
 and asks for nothing but your shine.
@@ -101,10 +101,10 @@ It never minds being alone.
 I wonder if it's on your shelf
 or in a box, or thrown away.
 You kept the flower for yourself.
-I kept the love. It's here to stay.
+My appreciation's here to stay.
 
 I didn't know, but I know now
-that this was love, and always was.
+appreciation's what it was.
 It hurts to carry. Still, somehow,
 I carry it, and just because.
 
