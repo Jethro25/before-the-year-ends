@@ -22,24 +22,24 @@ So let me pour it glass by glass,
 and tell me when you've had your fill.
 And if a hundred years should pass,
 I'll have an ocean for you still.`},
-{key:'wall',date:'January 22, 2025',mark:'The Wall',title:'The Wall.',mat:'Brick, vine, patience.',note:"Your walls were high. I never wanted to break them. I just wanted to be there if you opened the door.",poem:
+{key:'wall',date:'January 22, 2025',mark:'The Wall',title:'The Wall.',mat:'Brick, vine, patience.',note:"You were pulling away from everyone, and I could see it. I never wanted to climb your walls or break them. I just wanted you to know you weren't alone, and that I'd be there if you ever opened the door. I was proud of you either way.",poem:
 `Your wall is high. I know it's high.
-I didn't bring a rope or stone.
-I only like to pass on by
-and sit beside it on my own.
+You've shut yourself inside, alone.
+I didn't come to climb or pry.
+I'll sit out here, beside the stone.
 
-You built it well. You had to, then.
-I know what weather made it grow.
-I'll come tomorrow, come again,
-with nothing in my hands to throw.
+You pull away. You say you're fine.
+You let nobody in to see.
+I won't ask you to cross the line.
+I'm only here, if you need me.
 
-But there's a door behind the vine.
+But there's a door you haven't found.
 It only opens from your side.
-The key was never one of mine,
-so take your time. It's yours. Decide.
+So take your time. I'll be around.
+You never have to run or hide.
 
 I'm early. I was early too
-the day before, the day before.
+on all the days that came before.
 I'm proud of everything you do,
 with or without an open door.`},
 {key:'space',date:'May 12, 2025',mark:'The Moon',title:'The Moon.',mat:'Dust, distance, silence.',note:"There was so much I wanted to say back. I never found the words.",poem:
