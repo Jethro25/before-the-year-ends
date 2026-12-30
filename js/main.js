@@ -1,7 +1,7 @@
 'use strict';
 
 /* main loop */
-let sp=0,clock=8,last=0,intro=0,litOn=false,lampGo=false,curI=-1,rmLn=-1,seen=-1,slow=0,frames=0;
+let sp=0,clock=8,last=0,intro=0,litOn=false,lampGo=false,curI=-1,rmLn=-1,seen=-1,slow=0,frames=0,begun=false;
 function turn(l,a,k,z){ /* page turn */
   if(RM){ setS(l.el,'opacity',String(1-a)); setS(l.el,'visibility',a>=1?'hidden':'visible'); setS(l.el,'zIndex',z); return; }
   setS(l.el,'transform',a>0?`perspective(1900px) rotateY(${(-180*a).toFixed(2)}deg)`:'none'); const bk=a>.5; setS(l.f,'display',bk?'none':'block'); setS(l.b,'display',bk?'block':'none'); setS(l.sh,'opacity',(Math.sin(a*Math.PI)*.55).toFixed(3)); setS(l.el,'zIndex',bk?k+1:z); setS(l.el,'visibility',a>=1&&P?'hidden':'visible');
@@ -14,7 +14,7 @@ function frame(now){
   if(sent) return;
   const tg=scrollY/U; sp+=(tg-sp)*(RM?1:1-Math.exp(-dt*8)); if(Math.abs(tg-sp)<.0004) sp=tg; const u=sp;
   /* opening */
-  intro+=dt; if(u>.04&&intro<9) intro=9; if(intro<6.2) fwOn=intro>.7; else fwOn=false;
+  if(begun) intro+=dt; if(u>.04&&intro<9) intro=9; if(intro<6.2) fwOn=intro>.7; else fwOn=false;
   const tilt=ss(0,1.05,u), W0=$('#words'); cls(W0,'lit',intro>2.4); cls(W0,'soft',intro>7.4); cls($('#hint'),'on',intro>9.4&&u<.12); lamp+=((intro>7.6?1:0)-lamp)*Math.min(1,dt*1.6);
   cls($('#hud'),'on',intro>8.6); cls($('#marks'),'on',u>1.7);
   const fr=u<1.1; setS(bg,'visibility',fr?'visible':'hidden'); setS(W0,'visibility',fr?'visible':'hidden');
@@ -38,7 +38,7 @@ function frame(now){
   /* poem lines */
   poems.forEach((p,i)=>{ if(i===5) return; const q=T[i],vis=u>q.r1-.05&&u<q.p1+.3; setS(p.el,'visibility',vis?'visible':'hidden'); if(!vis){ if(u<q.r1) p.shown=0; return; }
     setS(p.el,'opacity',(1-ss(q.p1-.05,q.p1+.25,u)).toFixed(3)); const l=clamp((u-q.p0)/q.L,0,p.n),want=l<=0?0:Math.min(p.n,Math.floor(l)+1);
-    if(want<p.shown) p.shown=want; else if(want>p.shown){ const S=k=>p.st.findIndex(s=>k>s.from&&k<=s.to); if(S(want)-Math.max(0,S(p.shown))>1) p.shown=p.st[S(want)].from; const fresh=p.st.some(s=>s.from===p.shown)&&p.shown>0; if(now-p.last>(fresh?1700:850)){ p.shown++; p.last=now; } }
+    if(want<p.shown) p.shown=want; else if(want>p.shown){ const S=k=>p.st.findIndex(s=>k>s.from&&k<=s.to); if(S(want)-Math.max(0,S(p.shown))>1) p.shown=p.st[S(want)].from; const fresh=p.st.some(s=>s.from===p.shown)&&p.shown>0; if(now-p.last>(fresh?500:260)){ p.shown++; p.last=now; } }
     p.st.forEach(s=>{ const now1=p.shown>s.from&&p.shown<=s.to; cls(s.p,'now',now1); cls(s.p,'past',p.shown>s.to); s.sp.forEach((e,k)=>cls(e,'on',p.shown>s.from+k)); }); });
   /* scene rise and sink */
   if(I<5){ const rise=ss(o.r0,o.r1,u)*(1-ss(o.p1,o.s1,u)); setS(wrap,'visibility',rise>0?'visible':'hidden');
@@ -61,5 +61,8 @@ function frame(now){
 
 /* start */
 history.scrollRestoration='manual'; scrollTo(0,0);
+/* tap to open, music starts here */
+document.documentElement.style.overflow='hidden';
+$('#gate').onclick=e=>{ if(begun) return; begun=true; const g=e.currentTarget; g.classList.add('gone'); setTimeout(()=>g.remove(),1500); document.documentElement.style.overflow=''; Sound.start(); lastMix=-9; };
 const begin=()=>{ layout(true); addEventListener('resize',()=>{ layout(); pieces.forEach(p=>p.w=0); }); document.fonts&&document.fonts.ready.then(()=>pieces.forEach(p=>p.w=0)); requestAnimationFrame(t=>{ last=t; requestAnimationFrame(frame); }); };
 begin();

@@ -17,7 +17,7 @@ const bx=bg.getContext('2d'),sx=scene.getContext('2d');
 let W=0,H=0,V=0,P=true,U=1,DPR=1,F={x:0,y:0,s:1},gy=0,page={},dprCap=2;
 let PH=.43,T=[],total=0,lastW=0,lastH=0;
 function timeline(){
-  let u=2; T=ENTRIES.map((e,i)=>{ const n=poems[i].n,o={start:u,r0:u+.25,r1:u+.9}; o.p0=o.r1+.12; o.L=.21; o.p1=o.p0+n*o.L+(i<5?.42:.3);
+  let u=2; T=ENTRIES.map((e,i)=>{ const n=poems[i].n,o={start:u,r0:u+.25,r1:u+.9}; o.p0=o.r1+.12; o.L=i<5?.26:.3; o.p1=o.p0+n*o.L+(i<5?.42:.3);
     o.s1=o.p1+.65; o.t0=o.s1+.85; o.t1=o.t0+.75; u=o.t1; return o; });
   total=T[5].p1;
 }

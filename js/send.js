@@ -2,12 +2,17 @@
 
 /* typing and countdown */
 const full=ENTRIES[5].poem,lineEnd=[]; { let p=0; for(const l of full.split('\n')){ p+=l.length; if(l) lineEnd.push(p); p++; } }
-const typed=$('#typed'),go=$('#go'); let ty=0,tyShown=-1,cd=10,cdT=0,sent=false,onPiece6=null;
+const typed=$('#typed'),go=$('#go'); let ty=0,tyShown=-1,cd=10,cdT=0,sent=false,kept=false;
 function typeStep(ln,dt,now){
-  const L=clamp(Math.ceil(ln),0,21),target=L?lineEnd[L-1]:0;
-  if(RM) ty=target; else if(ty<target) ty=Math.min(target,ty+dt*(target-ty>150?120:27)); else ty=Math.max(target,ty-dt*260);
+  /* text follows the scroll only */
+  const L=Math.floor(ln),a=L?lineEnd[L-1]:0,b=lineEnd[Math.min(L,lineEnd.length-1)];
+  const target=kept?full.length:RM?a:a+(b-a)*clamp((ln-L)*1.6);
+  ty+=(target-ty)*(RM?1:1-Math.exp(-dt*14)); if(Math.abs(target-ty)<.6) ty=target;
   const n=Math.floor(ty); if(n!==tyShown){ tyShown=n; typed.textContent=full.slice(0,n); }
-  const done=n===full.length; cls(go,'ready',done); if(go.disabled===done) go.disabled=!done;
+  const done=n===full.length;
+  /* finished text stays, and the box can be scrolled */
+  if(done&&!kept){ kept=true; const x=$('#box'); x.classList.add('free'); x.tabIndex=0; x.scrollTop=x.scrollHeight; $('#again').classList.add('on'); }
+  cls(go,'ready',done); if(go.disabled===done) go.disabled=!done;
   if(!done){ if(cd!==10){ cd=10; showCd(); } cdT=now; } else if(cd>0&&now-cdT>=1000){ cdT=now; cd--; showCd(); }
 }
 function showCd(){ $('#cdn').textContent='0:'+String(cd).padStart(2,'0'); $('#arc').style.strokeDashoffset=50.3*(1-cd/10); }
@@ -23,9 +28,10 @@ go.onclick=async()=>{
   cl.animate(RM?[{opacity:1},{opacity:0}]:[{transform:'none',opacity:1},{transform:'translateY(14px) scale(.97)',opacity:1,offset:.18},{transform:`translateY(${-V*1.1}px) scale(.6) rotate(3deg)`,opacity:.9}],{duration:RM?900:2000,easing:'cubic-bezier(.5,0,.6,1)',fill:'both'}).finished.then(()=>cl.remove());
   await wait(1900); while(cd>0){ cd--; showCd(); await wait(130); } $('#scr').classList.add('off'); await wait(1300);
   const p=pieces[5]; p.show=true; const s=$('#chat').getBoundingClientRect(),bw=p.b.offsetWidth; p.b.style.transform=`translate(${s.left+s.width/2-bw/2}px,${V*.3}px)`; p.b.style.transition='opacity 1.4s'; p.b.style.opacity=0; p.b.style.visibility='visible'; void p.b.offsetWidth; p.b.style.opacity=1;
-  await wait(900); sendPlaque.classList.add('on'); const t0=performance.now();
-  await Promise.race([new Promise(r=>onPiece6=r),wait(20000)]); await wait(Math.max(2300,12000-(performance.now()-t0)));
-  onPiece6=null; p.b.style.opacity=0; setTimeout(()=>p.b.style.visibility='hidden',1400); ending();
+  await wait(900); sendPlaque.classList.add('on'); await wait(1800);
+  /* wait for a tap */
+  const m=$('#more'); m.classList.add('on'); await new Promise(r=>m.onclick=r); m.classList.remove('on');
+  p.b.style.opacity=0; setTimeout(()=>p.b.style.visibility='hidden',1400); ending();
 };
 async function ending(){
   final=true; fw=[]; lamp=.55; dawn=.5; bg.style.cssText='visibility:visible;opacity:1;transform:none';
@@ -43,5 +49,5 @@ async function ending(){
     const cx=r.length>1?q.left+q.width/2:R.left+R.width/2,cy=q.top+q.height/2; setTimeout(()=>sp[i+1].classList.add('on'),RM?300:1150);
     flyText(PIECES[i],o.left+o.width/2,o.top+16,cx,cy,.6,1.15,1700,pieces[i].got?'':'#cfd4ea'); await wait(1350); }
   await wait(1400); big.animate([{opacity:1},{opacity:0}],{duration:1400,fill:'forwards'}); L.querySelector('.pressed').classList.add('on');
-  await wait(26000); fwOn=false;
+  await wait(1200); $('#after').classList.add('on'); await wait(26000); fwOn=false;
 }
