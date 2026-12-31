@@ -4,6 +4,8 @@
 #veil{inset:0;background:var(--night);opacity:0;pointer-events:none;transition:opacity .4s;z-index:50}
 #veil.on{opacity:1}
 body.short #marks{top:58%}
+.short #words{font-size:58px;top:calc(var(--sh)*.12)}
+.short #hint{font-size:20px}
 .short #marks button{height:37px}.short #marks span{top:3px}
 .tiny .photo{height:36%}
 .tiny .plaque{padding:8px 10px}

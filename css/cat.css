@@ -1,8 +1,16 @@
-/* sleeping cat */
-#nap{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));display:flex;align-items:center;gap:4px;height:48px;z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s,visibility 1s}
-#nap.on{opacity:.78;visibility:visible;pointer-events:auto}
+/* sleeping cat with a pink ribbon */
+#nap{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));height:56px;width:200px;text-align:left;z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s,visibility 1s}
+#nap.on{opacity:1;visibility:visible;pointer-events:auto}
+#nap.dim{opacity:.72}
 #nap.awake,#nap.stretch{opacity:1}
-#nap svg{width:60px;height:42px;overflow:visible;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));transform-origin:50% 90%;transition:transform .5s}
+#nap svg{position:absolute;overflow:visible}
+#nap .puss{left:0;top:0;width:68px;height:48px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));transform-origin:50% 90%;transition:transform .5s}
+#nap .strand{left:41px;top:21px;height:34px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+#nap .bow{left:25px;top:20px;width:34px;height:29px;transition:transform .5s;transform-origin:50% 40%}
+#nap .says{position:absolute;left:81px;top:27px;display:grid;font:400 19px/22px var(--hand);color:#6d1f3f;white-space:nowrap}
+#nap .says i{grid-area:1/1;font-style:normal;text-align:center;transition:opacity .4s}
+#nap .says i+i,#nap.awake .says i:first-child{opacity:0}
+#nap.awake .says i+i{opacity:1}
 #nap .breath{transform-origin:80px 100px;animation:breath 4.6s ease-in-out infinite}
 #nap .head{transform-origin:62px 88px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 #nap .ear{transform-box:fill-box;transform-origin:50% 100%}
@@ -12,9 +20,8 @@
 #nap.awake .shut,#nap.stretch .shut{opacity:0}
 #nap.awake .head{transform:translate(0,-12px) rotate(5deg)}
 #nap.awake .ear{animation:ear .5s 2}
-#nap.stretch svg{transform:scale(1.18,.86)}
-#nap span{font:400 21px/1 var(--hand);color:#33253f;background:#f3ead4;padding:7px 11px 6px;border-radius:12px 12px 12px 3px;box-shadow:0 2px 6px rgba(0,0,0,.45);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-6px);transition:opacity .4s,transform .4s,visibility .4s}
-#nap.awake span{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+#nap.awake .bow{transform:scale(1.12) rotate(-4deg)}
+#nap.stretch .puss{transform:scale(1.18,.86)}
 .short #nap{top:calc(2px + env(safe-area-inset-top))}
-@media (prefers-reduced-motion:reduce){#nap .breath,#nap.awake .ear{animation:none}#nap svg,#nap .head{transition:none}#nap.stretch svg{transform:none}}
-@media (max-width:360px){#nap span{white-space:normal;width:94px;font-size:19px;line-height:.95;text-align:left}}
+@media (max-width:360px){#nap .says{font-size:15px}}
+@media (prefers-reduced-motion:reduce){#nap .breath,#nap.awake .ear{animation:none}#nap svg,#nap .head{transition:none}#nap.stretch .puss,#nap.awake .bow{transform:none}}

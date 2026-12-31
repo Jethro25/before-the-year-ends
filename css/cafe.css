@@ -4,7 +4,7 @@
 #words.lit span{color:#ffeec9;text-shadow:0 0 14px rgba(255,190,100,.75),0 0 46px rgba(255,150,70,.5)}
 #words.soft span{color:rgba(255,232,190,.62);text-shadow:0 0 18px rgba(255,180,90,.28)}
 #words .ln{display:block}
-#hint{left:0;right:0;top:calc(var(--sh)*.925);text-align:center;font:400 clamp(20px,5.2vw,25px)/1.1 var(--hand);color:#f3dcb4;opacity:0;transition:opacity 2s;pointer-events:none;padding:0 16px}
+#hint{left:0;right:0;top:calc(var(--sh)*.42);text-shadow:0 1px 8px rgba(8,10,24,.95);text-align:center;font:400 clamp(20px,5.2vw,25px)/1.1 var(--hand);color:#f3dcb4;opacity:0;transition:opacity 2s;pointer-events:none;padding:0 16px}
 #hint.on{opacity:1}
 
 /* table things */

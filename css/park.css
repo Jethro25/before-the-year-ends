@@ -1,0 +1,18 @@
+/* rainy park */
+#park{inset:0;z-index:52;opacity:0;transition:opacity 1.7s;background:var(--night)}
+#park.on{opacity:1}
+#park canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+#park .was{opacity:0}
+#park .was.go{animation:oldout 1.2s linear}
+#park::after{content:"";position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none;transition:opacity 1.5s}
+#park.dark::after{opacity:1}
+#park.off{opacity:0;pointer-events:none}
+.raining #marks,.raining #nap{opacity:0!important;pointer-events:none;visibility:hidden}
+
+/* the words */
+#park .say{position:absolute;left:8vw;right:8vw;top:max(calc(var(--sh)*.63),var(--at,0px));font:400 clamp(21px,6.5vw,30px)/1.12 var(--hand);color:var(--glow);text-shadow:0 0 12px rgba(10,12,23,1),0 0 16px rgba(255,190,110,.28);transition:opacity 1.6s}
+#park .say p{margin:0 0 10px;opacity:0;transform:translateY(7px);transition:opacity 1.3s,transform 1.6s;text-wrap:balance}
+#park .say p.on{opacity:1;transform:none}
+#park .say.gone{opacity:0}
+.land #park .say{left:62vw;right:4vw;top:calc(var(--sh)*.5);translate:0 -50%;font-size:clamp(20px,min(2.5vw,6.2vh),36px)}
+@media (prefers-reduced-motion:reduce){#park .say p{transform:none}}

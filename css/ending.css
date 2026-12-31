@@ -1,8 +1,11 @@
 /* ending */
-#letter{z-index:3;left:50%;top:calc(var(--sh)*.475);width:min(87vw,500px);margin-left:calc(min(87vw,500px)/-2);padding:20px 22px 18px;color:#2c2140;background:var(--ptex),radial-gradient(ellipse,transparent 60%,rgba(130,90,44,.25)),#eadcba;box-shadow:0 14px 34px rgba(0,0,0,.5);rotate:-1.2deg;font:400 clamp(25px,7vw,34px)/1.04 var(--hand);visibility:hidden;opacity:0;transition:opacity 1.6s}
+#letter{z-index:3;left:50%;top:calc(var(--sh)*.475);width:min(87vw,500px);margin-left:calc(min(87vw,500px)/-2);padding:20px 22px 18px;color:#2c2140;background:var(--ptex),radial-gradient(ellipse,transparent 60%,rgba(130,90,44,.25)),#eadcba;box-shadow:0 14px 34px rgba(0,0,0,.5);rotate:-1.2deg;font:400 clamp(25px,7vw,34px)/1.04 var(--hand);visibility:hidden;opacity:0}
 #letter.on{visibility:visible;opacity:1}
-#letter span{opacity:0;transition:opacity 1.3s}
-#letter span.on{opacity:1}
+/* writes itself, found words are gold first */
+#letter i{font-style:normal;opacity:0;transition:opacity .22s}
+#letter i.on{opacity:1}
+#letter span{transition:color 2.2s,text-shadow 2.2s}
+#letter span.gold{color:#a8640a;text-shadow:0 0 9px rgba(255,186,60,.95),0 0 2px rgba(255,214,120,.9);transition:none}
 #letter .pressed{width:62px;height:104px;right:-10px;bottom:-58px}
 .land #letter{left:41%;top:calc(var(--sh)*.6)}
 #big{left:50%;top:calc(var(--sh)*.56);width:170px;height:112px;margin:-56px 0 0 -85px;visibility:hidden;opacity:0;filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
