@@ -28,6 +28,7 @@ addEventListener('error',e=>{
 <link rel="stylesheet" href="css/park.css">
 <link rel="stylesheet" href="css/ending.css">
 <link rel="stylesheet" href="css/collection.css">
+<link rel="stylesheet" href="css/jar.css">
 <link rel="stylesheet" href="css/screens.css">
 </head>
 <body>
@@ -68,6 +69,9 @@ addEventListener('error',e=>{
     <svg viewBox="0 0 170 112"><path d="M0 0 85 62 170 0V112H0z" fill="#e2c997" stroke="#a78754"/><path d="M0 112 68 50M170 112 102 50" stroke="#b59562" fill="none"/></svg>
   </div>
   <div id="after"><button id="readall">read all the poems</button><button class="restart">back to the start</button></div>
+  <!-- jar -->
+  <button id="jar"></button>
+  <div id="slip" role="dialog" aria-modal="true" aria-label="Paper strip"><div id="hold"><button id="paper"><span id="ink"></span><span class="sr">fold it back</span></button><i id="bent"></i></div></div>
   <div id="veil"></div>
   <!-- corner -->
   <button id="nap" aria-label="Back to the start, tap twice"></button>
@@ -88,6 +92,7 @@ addEventListener('error',e=>{
 </main>
 
 <script src="js/poems.js"></script>
+<script src="js/strips.js"></script>
 <script src="js/helpers.js"></script>
 <script src="js/journal.js"></script>
 <script src="js/table.js"></script>
@@ -105,6 +110,7 @@ addEventListener('error',e=>{
 <script src="js/pieces.js"></script>
 <script src="js/collection.js"></script>
 <script src="js/send.js"></script>
+<script src="js/jar.js"></script>
 <script src="js/cat.js"></script>
 <script src="js/touch.js"></script>
 <script src="js/main.js"></script>
