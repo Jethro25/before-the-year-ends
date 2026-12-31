@@ -16,7 +16,7 @@ function frame(now){
   /* opening */
   if(begun) intro+=dt; if(u>.04&&intro<9&&!going) intro=9; if(intro<6.2) fwOn=intro>.7; else fwOn=false;
   const tilt=ss(0,1.05,u), W0=$('#words'); cls(W0,'lit',intro>2.4); cls(W0,'soft',intro>7.4); cls($('#hint'),'on',intro>9.4&&u<.12); lamp+=((intro>7.6?1:0)-lamp)*Math.min(1,dt*1.6);
-  cls($('#hud'),'on',intro>8.6||seen>=0); cls(nap,'on',u>1.7&&!back); cls($('#marks'),'on',u>1.7);
+  cls($('#hud'),'on',intro>8.6||seen>=0); cls(nap,'on',u>1.7&&!back); cls(nap,'dim',curI>=0&&u>T[curI].r1-.2&&u<T[curI].s1); cls($('#marks'),'on',u>1.7);
   const fr=u<1.1; setS(bg,'visibility',fr?'visible':'hidden'); setS(W0,'visibility',fr?'visible':'hidden');
   if(fr){ drawFront(clock,now,dt); const o=1-ss(.35,1,u); setS(bg,'opacity',o.toFixed(3)); setS(bg,'transform',RM?'none':`translateY(${(-V*.3*tilt).toFixed(1)}px)`); setS(W0,'opacity',(1-ss(.05,.5,u)).toFixed(3)); setS(W0,'transform',RM?'none':`translateY(${(-V*.3*tilt).toFixed(1)}px)`); }
   setS($('#items'),'opacity',ss(.5,1.05,u).toFixed(3)); setS($('#items'),'visibility',u>.5?'visible':'hidden');
@@ -66,5 +66,5 @@ document.documentElement.style.overflow='hidden';
 let asked=0;
 $('#tap').onclick=()=>{ asked=performance.now(); Sound.start(); $('#ask').hidden=true; $('#check').hidden=false; $('#yes').focus({preventScroll:true}); };
 $('#yes').onclick=$('#skip').onclick=()=>{ if(begun||performance.now()-asked<700) return; begun=true; const g=$('#gate'); g.classList.add('gone'); setTimeout(()=>g.remove(),1500); document.documentElement.style.overflow=''; lastMix=-9; };
-const begin=()=>{ layout(true); addEventListener('resize',()=>{ layout(); pieces.forEach(p=>p.w=0); }); document.fonts&&document.fonts.ready.then(()=>pieces.forEach(p=>p.w=0)); requestAnimationFrame(t=>{ last=t; requestAnimationFrame(frame); }); };
+const begin=()=>{ layout(true); addEventListener('resize',()=>{ layout(); pieces.forEach(p=>p.w=0); }); document.fonts&&document.fonts.ready.then(()=>{ pieces.forEach(p=>p.w=0); placeHint(); tieRibbon(); }); requestAnimationFrame(t=>{ last=t; requestAnimationFrame(frame); }); };
 begin();

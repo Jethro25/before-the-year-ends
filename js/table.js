@@ -5,7 +5,8 @@ $('#words').innerHTML=['Happy New Year','Katrina!'].map(l=>`<span class="ln" ari
 document.querySelectorAll('.ch').forEach((s,i)=>{ s.style.transitionDelay=(RM?0:i*.09+(i%3)*.05)+'s'; });
 
 /* letter */
-$('#letter').innerHTML=`<span>Happy New Year, Katrina!!</span> ${PIECES.map(p=>`<span>${p}</span>`).join(' ')}${pressed(5)}`;
+const LETTER=['Happy New Year, Katrina!!',...PIECES];
+$('#letter').innerHTML=`<p class="sr"></p><div aria-hidden="true">${LETTER.map(p=>`<span>${[...p].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ')}</div>${pressed(5)}`;
 
 /* table items */
 const CAT=`<ellipse cx="82" cy="98" rx="70" ry="12" fill="rgba(0,0,0,.4)"/><g class="breath"><path d="M18 74C10 34 48 10 90 15c42 4 64 32 57 60-7 25-44 29-76 27-30-1-47-8-53-28z" fill="#efe9de"/><path d="M84 15q8 14 4 30M104 18q10 14 6 32M123 27q9 13 5 28M66 17q2 12-3 22" stroke="#ddd4c6" stroke-width="4" fill="none" stroke-linecap="round"/></g><path d="M141 74c4 28-46 31-88 21" stroke="#e2dacd" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M66 98q-8-1-13-3" stroke="#fffaf1" stroke-width="14" stroke-linecap="round" fill="none"/><path class="ear" d="M24 60 21 36l19 12z" fill="#e8b9b4" stroke="#e9e2d6" stroke-width="3.5" stroke-linejoin="round"/><path class="ear" d="M56 47 72 34l2 24z" fill="#e8b9b4" stroke="#e9e2d6" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="48" cy="67" rx="28" ry="21" fill="#f9f4ea" stroke="#cfc5b6" stroke-width="1.6"/><ellipse cx="45" cy="77" rx="12" ry="8" fill="#fffdf8"/><path d="M29 67q5 5 10 1M53 68q5 5 10 0" stroke="#3a2018" stroke-width="2" fill="none" stroke-linecap="round"/><path d="m42 73 6 0-3 4z" fill="#d98a8c"/><path d="M34 78 18 76M34 81l-14 4M58 78l15-1M58 81l13 5" stroke="rgba(120,105,100,.55)" stroke-width="1"/>`;

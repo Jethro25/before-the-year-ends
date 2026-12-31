@@ -21,6 +21,7 @@ function timeline(){
     o.s1=o.p1+.65; o.t0=o.s1+.85; o.t1=o.t0+.75; u=o.t1; return o; });
   total=T[5].p1;
 }
+function placeHint(){ const w=$('#words'); if(w.offsetHeight) $('#hint').style.top=w.offsetTop+w.offsetHeight+(V<500?2:12)+'px'; }
 function layout(force){
   const w=innerWidth,h=$('#lvh').offsetHeight||innerHeight,v=$('#svh').offsetHeight||innerHeight;
   if(!force&&w===lastW&&Math.abs(v-lastH)<2) return;
@@ -37,10 +38,13 @@ function layout(force){
   R.setProperty('--pw',page.w+'px');R.setProperty('--ph',page.h+'px');R.setProperty('--px',page.x+'px');R.setProperty('--py',page.y+'px');R.setProperty('--sh',V+'px');R.setProperty('--s',s+'px');
   $('#track').style.height=Math.ceil(total*U+innerHeight)+'px';
   const put=(id,x,y,wd,r)=>{ const e=$(id); e.style.cssText=`left:${x}px;top:${y}px;width:${wd}px;rotate:${r}deg`; };
-  if(P){ const m=(V-page.h)/2; put('#pastry',V<640?92:104,Math.max(4,m*.5-26),V<640?58:84,8); put('#bunny',V<640?158:200,Math.max(4,m*.5-36),V<640?32:42,-9); put('#cup',-26,Math.max(-14,m-92),116,0); put('#book',-54,V-Math.min(80,m+16),180,-13); const cw=V<640?112:162; put('#cat',W-cw-24,V-Math.max(cw*.73,m+(V<640?14:40)),cw,0); }
-  else if(V<500){ put('#pastry',10,V*.42,60,-8); put('#bunny',46,V*.56,26,8); put('#cup',14,V*.1,84,0); put('#book',-40,V*.68,130,-16); put('#cat',W-190,V-76,106,0); }
-  else { const m=W/2-page.w; put('#pastry',Math.max(10,m*.5-55),V*.4,116,-8); put('#bunny',Math.min(W-112,W/2+page.w+16),V*.36,64,7); put('#cup',Math.max(10,m*.5-75),V*.1,150,0); put('#book',Math.max(-60,m*.5-120),V*.66,220,-16); put('#cat',Math.min(W-250,W/2+page.w-60),V-190,230,0); }
-  drawWood(); bakeFront(); bakeWall(); bakeVines(); bakeStars();
+  const small=P&&V<640; $('#book').style.display='';
+  if(P){ const m=(V-page.h)/2,cw=small?112:162; put('#cat',W-cw-24,V-Math.max(cw*.73,m+(small?14:40)),cw,0);
+    if(small){ put('#cup',-28,V-84,92,0); put('#pastry',70,V-50,58,8); put('#bunny',140,V-58,32,-9); $('#book').style.display='none'; }
+    else { const y=Math.max(64,m*.5-6); put('#cup',-28,y,104,0); put('#pastry',98,y+8,78,8); put('#bunny',196,y+2,40,-9); put('#book',-54,V-Math.min(80,m+16),180,-13); } }
+  else if(V<500){ put('#cup',10,V*.2,80,0); put('#pastry',10,V*.46,58,-8); put('#bunny',42,V*.59,26,8); put('#book',-40,V*.72,130,-16); put('#cat',W-190,V-76,106,0); }
+  else { const m=W/2-page.w; put('#pastry',Math.max(10,m*.5-55),V*.4,116,-8); put('#bunny',Math.min(W-112,W/2+page.w+16),V*.36,64,7); put('#cup',Math.max(10,m*.5-75),Math.max(74,V*.12),150,0); put('#book',Math.max(-60,m*.5-120),V*.66,220,-16); put('#cat',Math.min(W-250,W/2+page.w-60),V-190,230,0); }
+  placeHint(); tieRibbon(); drawWood(); bakeFront(); bakeWall(); bakeVines(); bakeStars();
   leaves.forEach((l,i)=>{ if(!l.cv) return; l.cv.width=(page.w*.84-10)*DPR; l.cv.height=(page.h*PH-10)*DPR; l.snap=''; });
   if(keep) scrollTo(0,keep*U);
   sp=scrollY/U;

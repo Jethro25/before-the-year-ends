@@ -39,7 +39,7 @@ const Sound=(()=>{
     if(tag){ tag.volume=v; on&&!document.hidden?tag.play().catch(()=>{}):tag.pause(); } };
   return {
     start(){ if(!A) init(); A.resume().catch(()=>{}); level(); sync(); },
-    toggle(){ if(A&&on&&(!live()||away)){ again(); return on; } on=!on; if(on){ if(A&&(stuck||away||A.state!=='running')) again(); else this.start(); } else level(); sync(); return on; },
+    toggle(){ if(A&&on&&(!live()||away)){ again(); return on; } on=!on; if(on){ if(A&&(stuck||away||A.state!=='running')) again(); else this.start(); this.mix(mx); } else level(); sync(); return on; },
     tap,live,
     mix(o){ mx=o; if(!A||!on) return; for(const k in ch) ch[k].gain.setTargetAtTime(o[k]||0,A.currentTime,.9); },
     cut(v){ if(v!==cut){ cut=v; level(); } },

@@ -31,7 +31,8 @@ go.onclick=async()=>{
   await wait(900); sendPlaque.classList.add('on'); await wait(1800);
   /* wait for a tap */
   const m=$('#more'); m.classList.add('on'); await new Promise(r=>m.onclick=r); m.classList.remove('on');
-  p.b.style.opacity=0; setTimeout(()=>p.b.style.visibility='hidden',1400); ending();
+  p.b.style.opacity=0; await wait(1400); p.b.style.visibility='hidden';
+  await park(); ending();
 };
 async function ending(){
   final=true; fw=[]; lamp=.55; dawn=.5; bg.style.cssText='visibility:visible;opacity:1;transform:none';
@@ -42,12 +43,15 @@ async function ending(){
   $('#hud').style.transition='opacity .6s'; $('#env').style.visibility='hidden';
   await big.animate(RM?[{opacity:0},{opacity:1}]:[{opacity:1,transform:`translate(${e.left+e.width/2-b.left-b.width/2}px,${e.top+20-b.top-b.height/2}px) scale(.25)`},{opacity:1,transform:'none'}],{duration:RM?900:1700,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished;
   $('#send').style.visibility='hidden'; big.classList.add('open'); await wait(1200);
-  const L=$('#letter'),sp=[...L.querySelectorAll('span')]; L.classList.add('on');
+  /* the letter slides out empty, then writes itself */
+  const L=$('#letter'),lines=[...L.querySelectorAll('span')]; L.classList.add('on'); const lb=L.getBoundingClientRect(),eb=big.getBoundingClientRect(),dy=eb.top+eb.height/2-lb.top-lb.height/2;
+  L.animate(RM?[{opacity:0},{opacity:1}]:[{opacity:0,transform:`translateY(${dy}px) scale(.3)`},{opacity:1,transform:`translateY(${dy*.35}px) scale(.62)`,offset:.35},{opacity:1,transform:'none'}],{duration:RM?900:1700,easing:'cubic-bezier(.3,0,.2,1)'});
   big.animate([{opacity:1,transform:'none'},{opacity:1,transform:`translateY(${V*(P?.23:.12)}px) scale(.8)`}],{duration:RM?1:1500,easing:'ease-in-out',fill:'forwards'});
-  await wait(1700); sp[0].classList.add('on'); fwOn=2; await wait(1500);
-  for(let i=0;i<6;i++){ const o=big.getBoundingClientRect(),r=sp[i+1].getClientRects(),R=r[0]; const q=sp[i+1].getBoundingClientRect();
-    const cx=r.length>1?q.left+q.width/2:R.left+R.width/2,cy=q.top+q.height/2; setTimeout(()=>sp[i+1].classList.add('on'),RM?300:1150);
-    flyText(PIECES[i],o.left+o.width/2,o.top+16,cx,cy,.6,1.15,1700,pieces[i].got?'':'#cfd4ea'); await wait(1350); }
+  await wait(2100); fwOn=2;
+  for(let i=0;i<lines.length;i++){ const s=lines[i],found=i&&pieces[i-1].got; if(found) s.classList.add('gold');
+    for(const c of s.children){ c.classList.add('on'); if(!RM) await wait(c.textContent===' '?45:/[.,!]/.test(c.textContent)?190:72); }
+    await wait(RM?1300:i?380:900); s.classList.remove('gold'); }
+  L.querySelector('.sr').textContent=LETTER.join(' ');
   await wait(1400); big.animate([{opacity:1},{opacity:0}],{duration:1400,fill:'forwards'}); L.querySelector('.pressed').classList.add('on');
   await wait(1200); $('#after').classList.add('on'); await wait(26000); fwOn=false;
 }
