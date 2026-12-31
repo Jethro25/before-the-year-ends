@@ -18,7 +18,7 @@ body.short #marks{top:58%}
 .short .photo{height:34%}
 .short .plaque h3{font-size:15px}.short .plaque .m{font-size:12px;margin:1px 0 3px}.short .plaque .n{font-size:16px}
 .short #phone{height:calc(var(--sh)*.94);width:370px}.short #scr{padding:8px 12px}.short #chat{flex-basis:4px}
-.short #who{padding:4px 3px}.short #go{height:38px}
+.short #who{padding:4px 3px}.short #go{height:44px}
 .short #send .plaque{top:47%;width:430px;margin-left:-215px}
 .short #letter{font-size:21px;padding:12px 16px}
 

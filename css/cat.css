@@ -1,23 +1,23 @@
-/* sleeping cat with a pink ribbon */
-#nap{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));height:60px;width:200px;text-align:left;z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s,visibility 1s,filter 1s}
+/* sleeping capybara with a pink ribbon */
+#nap{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));height:64px;width:200px;text-align:left;z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s,visibility 1s,filter 1s}
 #nap.on{opacity:1;visibility:visible;pointer-events:auto}
 #nap.dim{filter:brightness(.72)}
 #nap.awake,#nap.stretch{filter:none}
 #nap svg{position:absolute;overflow:visible}
-#nap .puss{left:0;top:0;width:68px;height:48px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));transform-origin:50% 90%;transition:transform .5s}
-#nap .strand{left:38px;top:36px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
-#nap .bow{left:24px;top:29px;width:28px;height:17px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));transition:transform .5s;transform-origin:50% 50%}
+#nap .puss{left:0;top:0;width:54px;height:63px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));transform-origin:50% 90%;transition:transform .5s}
+#nap .strand{left:36px;top:29px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+#nap .bow{left:22px;top:23px;width:28px;height:17px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));transition:transform .5s;transform-origin:50% 50%}
 #nap .says{font:400 18px var(--hand);fill:#6d1f3f;transition:opacity .4s}
 #nap .says+.says,#nap.awake .says{opacity:0}
 #nap.awake .says+.says{opacity:1}
-#nap .breath{transform-origin:80px 100px;animation:breath 4.6s ease-in-out infinite}
-#nap .head{transform-origin:62px 88px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+#nap .breath{transform-origin:62px 132px;animation:breath 4.6s ease-in-out infinite}
+#nap .head{transform-origin:62px 70px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 #nap .ear{transform-box:fill-box;transform-origin:50% 100%}
 #nap .eyes{opacity:0;fill:#3a2018}
 #nap .eyes circle{fill:#fff}
 #nap.awake .eyes,#nap.stretch .eyes{opacity:1}
 #nap.awake .shut,#nap.stretch .shut{opacity:0}
-#nap.awake .head{transform:translate(0,-12px) rotate(5deg)}
+#nap.awake .head{transform:translate(0,-6px) rotate(4deg)}
 #nap.awake .ear{animation:ear .5s 2}
 #nap.awake .bow{transform:scale(1.12) rotate(-4deg)}
 #nap.stretch .puss{transform:scale(1.18,.86)}
