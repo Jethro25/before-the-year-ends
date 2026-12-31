@@ -77,7 +77,11 @@ addEventListener('error',e=>{
   <!-- all poems -->
   <div id="collection" role="dialog" aria-label="All the poems" tabindex="-1"></div>
   <!-- tap to open -->
-  <button id="gate"><span class="vinyl deck"></span><b>for Katrina</b><span>tap to open</span><i>best with the sound on</i></button>
+  <div id="gate"><span class="vinyl deck"></span><b>for Katrina</b>
+    <div id="ask"><button id="tap">tap to open</button><i>best with the sound on</i></div>
+    <!-- sound check -->
+    <div id="check" hidden><p id="hear">can you hear the music?</p><i id="help">if not, turn your volume up and make sure silent mode is off</i><button id="yes" aria-describedby="hear help">yes, i can hear it</button><button id="skip">open it anyway</button></div>
+  </div>
 </main>
 
 <script src="js/poems.js"></script>
