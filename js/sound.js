@@ -13,6 +13,8 @@ const Sound=(()=>{
       .catch(()=>{ if(tag||B!==A) return; tag=new Audio(FILE); tag.loop=true; level(); });
   }
   function init(){
+    /* play even in silent mode */
+    try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
     A=new (window.AudioContext||window.webkitAudioContext)(); A.onstatechange=sync; m=A.createGain(); m.gain.value=0; m.connect(A.destination); music();
     buf=A.createBuffer(1,A.sampleRate*4,A.sampleRate); const d=buf.getChannelData(0); let b=0; for(let i=0;i<d.length;i++){ const w=Math.random()*2-1; b=b*.96+w*.04; d[i]=b*3+w*.12; }
     const src=(type,f,q,out,rate=1)=>{ const s=A.createBufferSource(); s.buffer=buf; s.loop=true; s.playbackRate.value=rate; const fl=A.createBiquadFilter(); fl.type=type; fl.frequency.value=f; fl.Q.value=q; const g=A.createGain(); s.connect(fl); fl.connect(g); g.connect(out); s.start(0,Math.random()*3); return g; };
