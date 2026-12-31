@@ -8,4 +8,6 @@ A small New Year page. Open `index.html` in a browser.
 - `js/scenes/`: one file for each poem's scene
 - `js/`: the journal, table, sound, sending and ending
 - `js/collection.js`: all the poems on one page
+- `js/cat.js`: the sleeping cat that goes back to the start
+- `js/touch.js`: scrolling with a finger
 - `audio/`: the music
