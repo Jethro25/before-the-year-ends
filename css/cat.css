@@ -1,16 +1,15 @@
 /* sleeping cat with a pink ribbon */
-#nap{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));height:56px;width:200px;text-align:left;z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s,visibility 1s}
+#nap{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));height:60px;width:200px;text-align:left;z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s,visibility 1s,filter 1s}
 #nap.on{opacity:1;visibility:visible;pointer-events:auto}
-#nap.dim{opacity:.72}
-#nap.awake,#nap.stretch{opacity:1}
+#nap.dim{filter:brightness(.72)}
+#nap.awake,#nap.stretch{filter:none}
 #nap svg{position:absolute;overflow:visible}
 #nap .puss{left:0;top:0;width:68px;height:48px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));transform-origin:50% 90%;transition:transform .5s}
-#nap .strand{left:41px;top:21px;height:34px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
-#nap .bow{left:25px;top:20px;width:34px;height:29px;transition:transform .5s;transform-origin:50% 40%}
-#nap .says{position:absolute;left:81px;top:27px;display:grid;font:400 19px/22px var(--hand);color:#6d1f3f;white-space:nowrap}
-#nap .says i{grid-area:1/1;font-style:normal;text-align:center;transition:opacity .4s}
-#nap .says i+i,#nap.awake .says i:first-child{opacity:0}
-#nap.awake .says i+i{opacity:1}
+#nap .strand{left:38px;top:36px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+#nap .bow{left:24px;top:29px;width:28px;height:17px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));transition:transform .5s;transform-origin:50% 50%}
+#nap .says{font:400 18px var(--hand);fill:#6d1f3f;transition:opacity .4s}
+#nap .says+.says,#nap.awake .says{opacity:0}
+#nap.awake .says+.says{opacity:1}
 #nap .breath{transform-origin:80px 100px;animation:breath 4.6s ease-in-out infinite}
 #nap .head{transform-origin:62px 88px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 #nap .ear{transform-box:fill-box;transform-origin:50% 100%}
