@@ -27,6 +27,17 @@ function parkBench(c,x,y,s,r){
   c.beginPath(); c.moveTo(x-w,t); c.lineTo(x-w*.94,t-s*.1); c.lineTo(x+w*.94,t-s*.1); c.lineTo(x+w,t); c.closePath(); const g=c.createLinearGradient(x-w,0,x+w,0); g.addColorStop(0,'#2e374b'); g.addColorStop(1,'#46536c'); c.fillStyle=g; c.fill();
   c.fillStyle='rgba(176,196,232,.2)'; for(let i=0;i<16;i++){ c.beginPath(); c.ellipse(x+(r()*1.8-.9)*w,t-s*(.012+r()*.075),s*(.02+r()*.05),s*.005,0,0,TAU); c.fill(); }
 }
+/* a bench beside the path, turned to face it */
+function sideBench(c,q,z,d,far=0){
+  const s=q.s,z2=1/(1/z+.8),lerpZ=k=>1/lerp(1/z,1/z2,k);
+  const at=(k,o,h)=>{ const n=lerpZ(k),[x,y]=q.spot(n); return [x+d*(o+far)*s*n,y-h*s*n]; };
+  const face=(col,...p)=>{ c.fillStyle=col; c.beginPath(); p.forEach((v,i)=>i?c.lineTo(...at(...v)):c.moveTo(...at(...v))); c.closePath(); c.fill(); };
+  const box=(a,b,m,n,lo,hi,front,side)=>{ face(side,[a,m,lo],[b,m,lo],[b,m,hi],[a,m,hi]); face(front,[a,m,lo],[a,n,lo],[a,n,hi],[a,m,hi]); };
+  face('rgba(4,6,12,.5)',[-.06,.56,-.02],[-.06,1.1,-.02],[1.05,1.1,-.01],[1.05,.56,-.01]);
+  box(.76,.9,.68,.98,0,.24,'#262c3a','#343b4b'); box(.1,.24,.68,.98,0,.24,'#262c3a','#343b4b');
+  box(0,1,.62,1.04,.235,.32,'#3a4356','#4c566b');
+  face('#56637d',[0,.62,.32],[0,1.04,.32],[1,1.04,.32],[1,.62,.32]);
+}
 /* things that do not move, drawn once */
 function bakePark(q){
   const {s,gy,bx,hy,lx,path,size}=q,m=mkCanvas(W*DPR,H*DPR),c=m.getContext('2d'),r=rng(12); c.scale(DPR,DPR); let g;
@@ -54,8 +65,8 @@ function bakePark(q){
   const bush=(x,y,w)=>{ c.save(); c.beginPath(); c.rect(x-w*2,y-w*2,w*4,w*2); c.clip(); for(let i=0;i<13;i++){ const a=r()*Math.PI,d=r(); c.fillStyle=['#0e141f','#121a27','#161f2d'][i%3]; c.beginPath(); c.arc(x+Math.cos(a)*w*d,y-Math.sin(a)*w*.42*d,w*(.2+r()*.13),0,TAU); c.fill(); } c.restore(); };
   bush(bx-s*1.0,gy-s*.14,s*.4); bush(bx+s*.16,gy-s*.22,s*.27); if(!P){ bush(bx+s*2.35,gy-s*.16,s*.4); bush(bx+s*3.3,gy-s*.1,s*.45); bush(bx-s*1.6,gy,s*.4); }
   /* other benches along the path, all empty */
-  const more=(z,off)=>{ const [x,y]=q.spot(z),b=rng(z*100); parkBench(c,x+off*s*z,y,s*z,b); };
-  more(P?.13:.15,P?.85:1.25); more(.3,-1.35); if(!P) more(.4,1.25);
+  if(!P){ sideBench(c,q,.26,1); sideBench(c,q,.62,1); } else sideBench(c,q,.19,-1);
+  sideBench(c,q,.38,-1,P?.42:0);
   /* puddles */
   for(const [x,y,a,b] of q.pools){ c.fillStyle='#1a2236'; c.beginPath(); c.ellipse(x,y,a,b,0,0,TAU); c.fill(); c.strokeStyle='rgba(120,142,186,.3)'; c.lineWidth=1; c.beginPath(); c.ellipse(x,y,a,b,0,.1,Math.PI-.3); c.stroke(); }
   /* tree with a few leaves */
