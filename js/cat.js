@@ -3,14 +3,22 @@
 /* sleeping cat, takes her back to the start */
 const nap=$('#nap'); let going=false,back=null,napT=0;
 { const i=CAT.indexOf('<path class="ear"');
-  const loop='M0 0C-8-17-30-25-35-13-39-1-33 13-26 13-16 13-6 7 0 0z',side=`<path d="${loop}" fill="#f4a6bf" stroke="#c85c80" stroke-width="1.4"/><path d="M-3 0C-12-3-24-1-30 6-31 10-29 12-26 12-16 12-7 6-3 0z" fill="#d8708f"/><path d="M-8-7C-16-15-27-18-31-10" fill="none" stroke="#fde0e9" stroke-width="3.6" stroke-linecap="round"/><path d="${loop}" transform="translate(-2.5 -.5) scale(.87)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".8" stroke-dasharray="2 2"/>`;
-  nap.innerHTML=`<svg class="puss" viewBox="0 0 160 112" aria-hidden="true">${CAT.slice(0,i)}<g class="head">${CAT.slice(i).replace('<path d="M29 67','<path class="shut" d="M29 67')}<g class="eyes"><ellipse cx="34" cy="66" rx="4.6" ry="5.6"/><ellipse cx="58" cy="67" rx="4.6" ry="5.6"/><circle cx="35.6" cy="64" r="1.6"/><circle cx="59.6" cy="65" r="1.6"/></g></g></svg><svg class="strand" aria-hidden="true"></svg><svg class="bow" viewBox="-40 -28 80 68" aria-hidden="true"><path d="M-3 4C-7 14-15 24-22 32l10-1 5 8C0 28 3 16 4 5z" fill="#ec93b0" stroke="#c85c80" stroke-width="1.4"/><g>${side}</g><g transform="scale(-1 1)">${side}</g><rect x="-6.5" y="-7.5" width="13" height="15" rx="5" fill="#f7b6ca" stroke="#c85c80" stroke-width="1.4"/><path d="M-2.5-5v10M2-5v10" stroke="#d8708f" stroke-width="1.2"/></svg><span class="says"><i>back to the start</i><i>tap again to go back</i></span>`; }
-/* the long strand is as wide as its words */
+  const side='<path d="M0-2C-8-15-26-24-35-17-41-11-39 11-33 16-24 21-8 11 0 3z" fill="url(#satin)" stroke="#b9577a" stroke-width="1.3"/><path d="M-4 0C-13-6-24-8-31-3-32 3-30 8-27 10-18 10-10 5-4 1z" fill="#c4607f"/><path d="M-8-9C-16-17-26-20-32-14" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/><path d="M-6 6C-13 11-20 15-27 15" fill="none" stroke="#b9577a" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>';
+  nap.innerHTML=`<svg class="puss" viewBox="0 0 160 112" aria-hidden="true">${CAT.slice(0,i)}<g class="head">${CAT.slice(i).replace('<path d="M29 67','<path class="shut" d="M29 67')}<g class="eyes"><ellipse cx="34" cy="66" rx="4.6" ry="5.6"/><ellipse cx="58" cy="67" rx="4.6" ry="5.6"/><circle cx="35.6" cy="64" r="1.6"/><circle cx="59.6" cy="65" r="1.6"/></g></g></svg><svg class="strand" aria-hidden="true"></svg><svg class="bow" viewBox="-42 -26 84 52" aria-hidden="true"><defs><linearGradient id="satin" x2="0" y2="1"><stop stop-color="#fbd3df"/><stop offset=".45" stop-color="#f3a3bd"/><stop offset="1" stop-color="#dd7f9f"/></linearGradient></defs><g>${side}</g><g transform="scale(-1 1)">${side}</g><rect x="-7" y="-8" width="14" height="17" rx="6" fill="url(#satin)" stroke="#b9577a" stroke-width="1.3"/></svg>`; }
+/* one long strand, the words follow its curve */
 function tieRibbon(){
-  const w=Math.ceil($('#nap .says').offsetWidth),a=34,R=a+w+19,s=$('#nap .strand'); if(!w) return; const e=(y,k)=>`${a+(R-a)*.33} ${y+3*k} ${a+(R-a)*.66} ${y-3*k}`;
-  s.setAttribute('viewBox',`0 0 ${R} 34`); s.style.width=R+'px';
-  s.innerHTML=`<defs><linearGradient id="silk"><stop stop-color="#d8708f"/><stop offset=".2" stop-color="#f4a6bf"/><stop offset=".5" stop-color="#fbcfdc"/><stop offset=".8" stop-color="#f6b0c6"/><stop offset="1" stop-color="#ee98b4"/></linearGradient></defs><path d="M0 7C10 9 20 3 ${a} 4C${e(4,1)} ${R} 4L${R-10} 17 ${R} 30C${a+(R-a)*.66} 27 ${a+(R-a)*.33} 33 ${a} 30C20 29 10 18 0 13z" fill="url(#silk)" stroke="#c85c80" stroke-width=".9" stroke-linejoin="round"/><path d="M8 10C16 9 22 6 ${a} 6.5C${e(6.5,1)} ${R-4} 6.5M12 19C20 26 24 27 ${a} 27.5C${a+(R-a)*.33} 30.5 ${a+(R-a)*.66} 24.5 ${R-4} 27.5" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".7" stroke-dasharray="2.5 2.5"/>`;
-  nap.style.width=41+R+'px';
+  const s=$('#nap .strand'),words=['back to the start','tap again to go back'];
+  s.innerHTML=words.map(x=>`<text class="says">${x}</text>`).join('');
+  const w=Math.max(...[...s.children].map(x=>x.getComputedTextLength())); if(!w) return;
+  const a=24,R=Math.ceil(a+w+22),L=R-a,h=10,y=12;
+  const line=(d,x0=a,x1=R)=>`${x0} ${y+d}C${x0+L*.3} ${y+d+6} ${x0+L*.62} ${y+d-7} ${x1} ${y+d}`,rev=d=>`${R} ${y+d}C${a+L*.62} ${y+d-7} ${a+L*.3} ${y+d+6} ${a} ${y+d}`;
+  s.setAttribute('viewBox',`0 0 ${R} 30`); s.style.width=R+'px';
+  s.innerHTML=`<defs><linearGradient id="silk" x2="0" y2="1"><stop stop-color="#fbd6e1"/><stop offset=".3" stop-color="#f9c6d5"/><stop offset=".75" stop-color="#f2a9c1"/><stop offset="1" stop-color="#e48dab"/></linearGradient><linearGradient id="fold"><stop stop-color="#b9577a"/><stop offset="1" stop-color="#e08ba8"/></linearGradient><path id="lay" d="M${line(5)}"/></defs>`+
+    `<path d="M${line(-h)}Q${R-5} ${y-3} ${R-9} ${y+1}Q${R-3} ${y+4} ${R} ${y+h}L${rev(h)}C${a-8} ${y+h-1} 8 ${y+2} 0 2L3-2C9 1 ${a-9} ${y-h+1} ${a} ${y-h}z" fill="url(#silk)" stroke="#b9577a" stroke-width=".8" stroke-linejoin="round"/>`+
+    `<path d="M0 2L3-2C9 1 ${a-9} ${y-h+1} ${a} ${y-h}C${a-7} ${y-4} ${a-9} ${y+4} ${a-6} ${y+h-2}C10 ${y+3} 5 7 0 2z" fill="url(#fold)" opacity=".55"/>`+
+    `<path d="M${line(-h+2.6,a+3,R-6)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>`+
+    words.map(x=>`<text class="says"><textPath href="#lay" startOffset="48%" text-anchor="middle">${x}</textPath></text>`).join('');
+  nap.style.width=38+R+'px';
 }
 tieRibbon();
 const sleep=()=>{ clearTimeout(napT); nap.classList.remove('awake'); };
