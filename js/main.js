@@ -61,8 +61,10 @@ function frame(now){
 
 /* start */
 history.scrollRestoration='manual'; scrollTo(0,0);
-/* tap to open, music starts here */
+/* tap to open, music starts here, then the sound check */
 document.documentElement.style.overflow='hidden';
-$('#gate').onclick=e=>{ if(begun) return; begun=true; const g=e.currentTarget; g.classList.add('gone'); setTimeout(()=>g.remove(),2700); document.documentElement.style.overflow=''; Sound.start(); lastMix=-9; };
+let asked=0;
+$('#tap').onclick=()=>{ asked=performance.now(); Sound.start(); $('#ask').hidden=true; $('#check').hidden=false; $('#yes').focus({preventScroll:true}); };
+$('#yes').onclick=$('#skip').onclick=()=>{ if(begun||performance.now()-asked<700) return; begun=true; const g=$('#gate'); g.classList.add('gone'); setTimeout(()=>g.remove(),1500); document.documentElement.style.overflow=''; lastMix=-9; };
 const begin=()=>{ layout(true); addEventListener('resize',()=>{ layout(); pieces.forEach(p=>p.w=0); }); document.fonts&&document.fonts.ready.then(()=>pieces.forEach(p=>p.w=0)); requestAnimationFrame(t=>{ last=t; requestAnimationFrame(frame); }); };
 begin();
