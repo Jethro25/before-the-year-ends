@@ -49,8 +49,9 @@ const Sound=(()=>{
 })();
 const flip=()=>{ const v=Sound.toggle(); document.querySelectorAll('.spin').forEach(b=>b.setAttribute('aria-pressed',v)); lastMix=-9; };
 $('#snd').onclick=flip;
-document.addEventListener('visibilitychange',()=>Sound.hide(document.hidden));
-for(const e of ['pageshow','focus']) addEventListener(e,()=>{ if(!document.hidden) Sound.hide(false); });
+let wentOut=false;
+document.addEventListener('visibilitychange',()=>{ if(!wentOut) Sound.hide(document.hidden); });
+for(const e of ['pageshow','focus']) addEventListener(e,()=>{ if(!document.hidden&&!wentOut) Sound.hide(false); });
 for(const e of ['touchend','click','keydown']) addEventListener(e,Sound.tap,{capture:true,passive:true});
 let lastMix=-9;
 const MIX=[{sea:.8,cafe:.05},{cafe:.12,rain:.02},{space:.7},{rain:.38},{cafe:.2},{cafe:.03}];

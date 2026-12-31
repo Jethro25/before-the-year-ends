@@ -66,5 +66,14 @@ document.documentElement.style.overflow='hidden';
 let asked=0;
 $('#tap').onclick=()=>{ asked=performance.now(); Sound.start(); $('#ask').hidden=true; $('#check').hidden=false; $('#yes').focus({preventScroll:true}); };
 $('#yes').onclick=$('#skip').onclick=()=>{ if(begun||performance.now()-asked<700) return; begun=true; const g=$('#gate'); g.classList.add('gone'); setTimeout(()=>g.remove(),1500); document.documentElement.style.overflow=''; lastMix=-9; };
+/* back to the start when she leaves and comes back */
+const dark=v=>{ const s=$('#veil').style; s.transition='none'; s.zIndex=v?99:''; s.opacity=v?1:''; s.visibility=v?'visible':''; };
+function comeBack(){
+  if(document.hidden){ if(begun){ wentOut=true; dark(true); } return; }
+  if(!wentOut) return;
+  if(navigator.onLine===false){ wentOut=false; dark(false); Sound.hide(false); return; } /* no internet, stay here */
+  location.reload();
+}
+document.addEventListener('visibilitychange',comeBack); addEventListener('pageshow',comeBack);
 const begin=()=>{ layout(true); addEventListener('resize',()=>{ layout(); pieces.forEach(p=>p.w=0); }); document.fonts&&document.fonts.ready.then(()=>pieces.forEach(p=>p.w=0)); requestAnimationFrame(t=>{ last=t; requestAnimationFrame(frame); }); };
 begin();
