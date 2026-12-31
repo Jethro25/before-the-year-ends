@@ -21,7 +21,7 @@ $('#arc').style.strokeDashoffset=0;
 /* send and ending */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 go.onclick=async()=>{
-  if(sent||go.disabled) return; sent=true; document.documentElement.style.overflow='hidden'; go.disabled=true; go.classList.remove('ready');
+  if(sent||going||go.disabled) return; sent=true; nap.classList.remove('on','awake'); document.documentElement.style.overflow='hidden'; go.disabled=true; go.classList.remove('ready');
   const box=$('#box'),r=box.getBoundingClientRect(),cl=box.cloneNode(true); cl.removeAttribute('id'); cl.setAttribute('aria-hidden','true'); const cs=getComputedStyle(box);
   cl.style.cssText=`position:absolute;z-index:70;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:linear-gradient(170deg,#9a3fe0,#4a5df5);color:#fff;border-radius:22px;padding:12px 13px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;white-space:pre-wrap;font-size:${cs.fontSize};line-height:1.5;pointer-events:none`;
   cl.textContent=''; const inner=el('div','',cl); inner.textContent=full; $('#stage').appendChild(cl); typed.style.display='none';

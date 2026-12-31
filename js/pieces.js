@@ -12,4 +12,4 @@ function take(i){
   const p=pieces[i]; if(p.got) return; p.got=true; const r=p.b.getBoundingClientRect(),e=$('#env').getBoundingClientRect(); p.b.style.visibility='hidden';
   flyText(PIECES[i],r.left+r.width/2,r.top+r.height/2,e.left+e.width/2,e.top+20,1,.3,1700).then(()=>{ count(); const v=$('#env'); v.classList.remove('hop'); void v.offsetWidth; v.classList.add('hop'); });
 }
-function jump(i){ const y=(i===5?T[5].p0:T[i].start+.02)*U; $('#veil').classList.add('on'); setTimeout(()=>{ scrollTo(0,y); sp=y/U; setTimeout(()=>$('#veil').classList.remove('on'),120); },420); }
+function jump(i){ if(going) return; const y=(i===5?T[5].p0:T[i].start+.02)*U; $('#veil').classList.add('on'); setTimeout(()=>{ scrollTo(0,y); sp=y/U; setTimeout(()=>$('#veil').classList.remove('on'),120); },420); }
