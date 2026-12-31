@@ -44,6 +44,8 @@ const Sound=(()=>{
     mix(o){ mx=o; if(!A||!on) return; for(const k in ch) ch[k].gain.setTargetAtTime(o[k]||0,A.currentTime,.9); },
     cut(v){ if(v!==cut){ cut=v; level(); } },
     boom(){ if(!A||!on||cut) return; const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain(),t=A.currentTime+.25; s.buffer=buf; f.type='lowpass'; f.frequency.value=170; g.gain.setValueAtTime(.7,t); g.gain.exponentialRampToValueAtTime(.001,t+1); s.connect(f); f.connect(g); g.connect(m); s.start(t,Math.random()*2,1.1); },
+    /* soft paper sound */
+    rustle(){ if(!A||!on||cut||A.state!=='running') return; const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain(); let t=A.currentTime+.01; s.buffer=buf; s.playbackRate.value=1.5; f.type='bandpass'; f.frequency.value=4200; f.Q.value=.6; g.gain.setValueAtTime(0,t); for(let i=0;i<5;i++){ g.gain.linearRampToValueAtTime(.5+Math.random()*.9,t+.02); g.gain.linearRampToValueAtTime(.08,t+=.06+Math.random()*.07); } g.gain.linearRampToValueAtTime(0,t+.1); s.connect(f); f.connect(g); g.connect(m); s.start(0,Math.random()*2); s.stop(t+.15); },
     hide(h){ if(!A) return; if(h){ away=IOS; A.suspend().catch(()=>{}); if(tag) tag.pause(); sync(); } else wake(); }
   };
 })();

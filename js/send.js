@@ -29,8 +29,9 @@ go.onclick=async()=>{
   await wait(1900); while(cd>0){ cd--; showCd(); await wait(130); } $('#scr').classList.add('off'); await wait(1300);
   const p=pieces[5]; p.show=true; const s=$('#chat').getBoundingClientRect(),bw=p.b.offsetWidth; p.b.style.transform=`translate(${s.left+s.width/2-bw/2}px,${V*.3}px)`; p.b.style.transition='opacity 1.4s'; p.b.style.opacity=0; p.b.style.visibility='visible'; void p.b.offsetWidth; p.b.style.opacity=1;
   await wait(900); sendPlaque.classList.add('on'); await wait(1800);
-  /* wait for a tap */
-  const m=$('#more'); m.classList.add('on'); await new Promise(r=>m.onclick=r); m.classList.remove('on');
+  /* wait for a tap, anywhere on the screen */
+  const m=$('#more'),st=$('#stage'); m.classList.add('on'); st.classList.add('anywhere'); await wait(500);
+  await new Promise(r=>{ const tap=e=>{ const q=p.b.getBoundingClientRect(),near=!p.got&&e.clientX>q.left-34&&e.clientX<q.right+34&&e.clientY>q.top-34&&e.clientY<q.bottom+34; if(e.target.closest('#hud,#pieces')||(near&&!e.target.closest('#more'))) return; st.removeEventListener('click',tap); r(); }; st.addEventListener('click',tap); }); m.classList.remove('on'); st.classList.remove('anywhere');
   p.b.style.opacity=0; await wait(1400); p.b.style.visibility='hidden';
   await park(); ending();
 };
@@ -53,5 +54,5 @@ async function ending(){
     await wait(RM?1300:i?380:900); s.classList.remove('gold'); }
   L.querySelector('.sr').textContent=LETTER.join(' ');
   await wait(1400); big.animate([{opacity:1},{opacity:0}],{duration:1400,fill:'forwards'}); L.querySelector('.pressed').classList.add('on');
-  await wait(1200); $('#after').classList.add('on'); await wait(26000); fwOn=false;
+  await wait(1200); $('#after').classList.add('on'); setTimeout(showJar,1500); await wait(26000); fwOn=false;
 }

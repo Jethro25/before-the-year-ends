@@ -17,7 +17,7 @@ const Swipe=(()=>{
     const step=now=>{ if(g!==me) return; if(going||sent||Math.abs(scrollY-put)>4){ g=null; return; } const k=clamp((now-t0)/ms); set(lerp(a,to,1-Math.pow(1-k,2.4))); k<1?requestAnimationFrame(step):g=null; };
     requestAnimationFrame(step);
   }
-  const free=e=>!begun||going||sent||e.touches.length>1||(window.visualViewport&&visualViewport.scale>1.02)||(e.target.closest&&e.target.closest('#box.free,#collection'));
+  const free=e=>!begun||going||sent||e.touches.length>1||(window.visualViewport&&visualViewport.scale>1.02)||(e.target.closest&&e.target.closest('#box.free,#go.ready,#collection'));
   addEventListener('touchstart',e=>{
     if(free(e)){ on=false; return; }
     on=true; moved=false; dir=rev=0; y0=last=e.touches[0].clientY; trail=[[e.timeStamp,y0]]; stops=places();
