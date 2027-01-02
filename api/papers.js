@@ -18,13 +18,17 @@ module.exports=async(req,res)=>{
   try{
     if(req.method==='POST'){
       let b; try{ b=typeof req.body==='string'?JSON.parse(req.body):req.body; }catch(e){ return res.status(400).json({error:'body'}); }
-      /* only the test jar can be emptied */
-      if(b&&b.empty===true){ if(jar!=='test') return res.status(403).json({error:'not this jar'}); await db('DEL',name); return res.status(200).json({papers:[]}); }
       const now=Date.now(),p=b&&b.papers;
+      /* every paper goes back, phones with older papers see the new number and let go of them */
+      if(b&&b.empty===true){ await db('SET',name+':emptied',String(now)); await db('DEL',name); return res.status(200).json({papers:[],emptied:now}); }
+      /* some papers go back */
+      if(b&&Array.isArray(b.back)){ if(!b.back.length||b.back.length>MOST||!b.back.every(i=>Number.isInteger(i)&&i>=0&&i<MOST)) return res.status(400).json({error:'back'});
+        await db('SET',name+':emptied',String(now)); await db('HDEL',name,...b.back.map(String)); return res.status(200).json({papers:list(await db('HGETALL',name)),emptied:now}); }
       if(!Array.isArray(p)||p.length>MOST||!p.every(k=>Array.isArray(k)&&Number.isInteger(k[0])&&k[0]>=0&&k[0]<MOST&&Number.isFinite(k[1]))) return res.status(400).json({error:'papers'});
       /* the first date stays */
-      await Promise.all(p.map(([i,t])=>db('HSETNX',name,String(i),String(Math.round(t>START&&t<=now?t:now)))));
+      if((+b.since||0)===(+await db('GET',name+':emptied')||0)) await Promise.all(p.map(([i,t])=>db('HSETNX',name,String(i),String(Math.round(t>START&&t<=now?t:now)))));
     } else if(req.method!=='GET') return res.status(405).json({error:'method'});
-    return res.status(200).json({papers:list(await db('HGETALL',name))});
+    const [all,e]=await Promise.all([db('HGETALL',name),db('GET',name+':emptied')]);
+    return res.status(200).json({papers:list(all),emptied:+e||0});
   }catch(e){ return res.status(502).json({error:'database'}); }
 };
