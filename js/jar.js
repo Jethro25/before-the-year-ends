@@ -57,37 +57,36 @@ function nextStrip(){
   }
   drawn=queue.shift(); keepPaper(drawn); return drawn;
 }
-const paper=$('#paper'),bent=$('#bent'),run=(e,k,ms,ease='ease')=>e.animate(k,{duration:ms,easing:ease,fill:'both'}).finished;
+const paper=$('#paper'),bent=$('#bent'),run=(e,k,ms,ease='ease')=>Promise.race([e.animate(k,{duration:ms,easing:ease,fill:'both'}).finished.catch(()=>{}),wait(ms+300)]); /* goes on even if a phone gets stuck */
 /* from the jar or the backpack to the middle of the screen */
 const way=(e=jarB)=>{ const j=e.getBoundingClientRect(),x=j.left+j.width/2-W/2,y=j.top+j.height*.26-V/2,z=j.width/120; return {x,y,z,at:(x,y,s,r)=>`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(2)}) rotate(${r}deg)`}; };
+const grow=()=>{ const w=paper.offsetWidth/36,h=paper.offsetHeight/12; return [[2.4,2.4],[w,Math.max(2.4,h*.34)],[w,h]].map(([x,y])=>({transform:`translate(0px,0px) scale(${x.toFixed(2)},${y.toFixed(2)})`,opacity:1})); };
 async function openStrip(){
   if(slipOn||!jarB.classList.contains('on')) return; slipOn='opening'; soon=false; hold(true);
   const t=TINT[(inJar-1)%4],i=nextStrip(); $('#ink').textContent=STRIPS[i]; slip.style.setProperty('--tint',t);
   cls(jarB,'busy',true);
-  if(RM){ inJar--; fill(); slip.classList.add('on'); paper.focus({preventScroll:true}); await run(paper,[{opacity:0},{opacity:1}],500); }
+  if(RM){ inJar--; fill(); slip.classList.add('on'); paper.focus({preventScroll:true}); }
   else {
     jarB.classList.add('shake'); await wait(380); jarB.classList.add('open'); await wait(260); jarB.classList.remove('shake');
     inJar--; fill(); Sound.rustle(); slip.classList.add('on'); paper.style.visibility='hidden'; bent.style.visibility='visible';
     const g=way(); await run(bent,[{transform:g.at(g.x,g.y+g.z*40,g.z,-14),opacity:0},{transform:g.at(g.x,g.y-g.z*20,g.z*1.1,-6),opacity:1,offset:.25},{transform:g.at(g.x*.3,g.y*.25-16,2,8),opacity:1,offset:.75},{transform:g.at(0,0,2.4,0),opacity:1}],1050,'cubic-bezier(.4,.1,.3,1)');
-    paper.style.visibility=''; bent.style.visibility='hidden'; paper.focus({preventScroll:true}); Sound.rustle();
-    /* the words are part of the paper, no fade of their own */
-    await run(paper,[{clipPath:'inset(calc(50% - 15px) calc(50% - 44px))'},{clipPath:'inset(calc(50% - 15px) 0%)',offset:.42},{clipPath:'inset(-40px -40px)'}],620,'ease-in-out');
+    /* the small paper grows, then the real one takes its place and never moves */
+    Sound.rustle(); await run(bent,grow(),520,'ease-in-out');
+    paper.style.visibility=''; bent.style.visibility='hidden'; paper.focus({preventScroll:true});
   }
-  paper.getAnimations().forEach(a=>a.cancel()); slipOn='open'; if(soon) closeStrip();
+  slipOn='open'; if(soon) closeStrip();
 }
 async function closeStrip(){
   if(slipOn!=='open') return; slipOn='closing';
-  if(RM){ await run(paper,[{opacity:1},{opacity:0}],400); slip.classList.remove('on'); }
+  if(RM){ slip.classList.remove('on'); }
   else {
-    Sound.rustle();
-    await run(paper,[{clipPath:'inset(-40px -40px)'},{clipPath:'inset(calc(50% - 15px) 0%)',offset:.55},{clipPath:'inset(calc(50% - 15px) calc(50% - 44px))'}],460,'ease-in-out');
-    paper.style.visibility='hidden'; bent.style.visibility='visible'; slip.classList.remove('on');
+    Sound.rustle(); bent.style.visibility='visible'; paper.style.visibility='hidden'; await run(bent,grow().reverse(),420,'ease-in-out'); slip.classList.remove('on');
     const g=way(capyB),x=g.x+capyB.offsetWidth*.34; jarB.classList.remove('open'); capyB.classList.add('awake');
     /* into the backpack */
     await run(bent,[{transform:g.at(0,0,2.4,0),opacity:1},{transform:g.at(x*.85,g.y-46,1.5,-10),opacity:1,offset:.66},{transform:g.at(x,g.y+6,.5,70),opacity:.2}],900,'cubic-bezier(.45,0,.5,1)');
     bent.style.visibility='hidden'; capyB.classList.add('hop'); setTimeout(()=>capyB.classList.remove('hop','awake'),1100);
   }
-  for(const e of [paper,bent]) e.getAnimations().forEach(a=>a.cancel()); paper.style.visibility='';
+  bent.getAnimations().forEach(a=>a.cancel()); paper.style.visibility='';
   inJar=queue.length||N; fill(); fillPack(); cls(jarB,'busy',false); slipOn=''; hold(false); jarB.focus({preventScroll:true});
 }
 jarB.onclick=openStrip; slip.onclick=closeStrip;
