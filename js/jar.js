@@ -11,7 +11,7 @@ let inJar=queue.length||STRIPS.length,slipOn='',soon=false;
 <path d="${body}" fill="none" stroke="rgba(222,242,247,.72)" stroke-width="2.4"/><path d="M19 74V122" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/><path d="M101 80V104" stroke="#fff" stroke-opacity=".22" stroke-width="2.6" stroke-linecap="round"/>
 <g class="lid"><rect x="20" y="25" width="80" height="14" rx="4" fill="#a08355"/><path d="M20 29Q20 25 24 25H96Q100 25 100 29z" fill="#c0a271"/><path d="${Array.from({length:15},(_,i)=>`M${25+i*5} 29V38`).join('')}" stroke="rgba(50,32,14,.38)" stroke-width="1"/></g>
 <path d="M22.500 40Q60 46 97.500 40V47Q60 53 22.500 47z" fill="#e79db4" stroke="#b9577a" stroke-width=".8"/><path d="M41 47C36 55 35 61 31 68L38 66 41 71C43 62 44 55 45 48zM45 48C48 56 52 60 53 67L47 66 44 70C43 62 42 55 42 48z" fill="#dc86a3" stroke="#b9577a" stroke-width=".8"/><path d="M43 46C35 36 25 38 26 45 26 53 36 53 43 46zM43 46C51 36 61 39 60 46 59 54 50 53 43 46z" fill="#f3b3c6" stroke="#b9577a" stroke-width=".9"/><rect x="39.500" y="42" width="7" height="8" rx="3" fill="#e79db4" stroke="#b9577a" stroke-width=".8"/>
-<g class="tag"><path d="M84 47Q88 54 84 61" fill="none" stroke="#e8d9b8" stroke-width="1.2"/><g transform="rotate(-5 84 74)"><path d="M46 66 52 59H118V87H52L46 80z" fill="#f4e7c8" stroke="#8f7243" stroke-width=".9"/><circle cx="84" cy="62.500" r="1.700" fill="#8f7243"/><text x="85" y="81" text-anchor="middle">take one</text></g></g></svg>`; }
+<g class="tag"><path d="M84 47Q88 54 84 61" fill="none" stroke="#e8d9b8" stroke-width="1.2"/><g transform="rotate(-5 84 74)"><path d="M46 66 52 59H118V87H52L46 80z" fill="#f4e7c8" stroke="#8f7243" stroke-width=".9"/><circle cx="84" cy="62.500" r="1.700" fill="#8f7243"/><text x="85" y="81" text-anchor="middle">${testing?'test jar':'take one'}</text></g></g></svg>`; }
 const bits=[...jarB.querySelectorAll('.bit')];
 function fill(){ bits.forEach((b,i)=>cls(b,'out',i>=inJar)); jarB.setAttribute('aria-label',`Jar of paper strips, take one. ${inJar} left to read`); }
 fill();
@@ -88,7 +88,7 @@ async function closeStrip(){
     bent.style.visibility='hidden'; capyB.classList.add('hop'); setTimeout(()=>capyB.classList.remove('hop','awake'),1100);
   }
   for(const e of [paper,bent,$('#ink')]) e.getAnimations().forEach(a=>a.cancel()); paper.style.visibility='';
-  if(!inJar) inJar=STRIPS.length; fill(); fillPack(); cls(jarB,'busy',false); slipOn=''; hold(false); jarB.focus({preventScroll:true});
+  inJar=queue.length||N; fill(); fillPack(); cls(jarB,'busy',false); slipOn=''; hold(false); jarB.focus({preventScroll:true});
 }
 jarB.onclick=openStrip; slip.onclick=closeStrip;
 addEventListener('keydown',e=>{ if(!slipOn) return; if(e.key==='Escape'){ e.preventDefault(); slipOn==='open'?closeStrip():slipOn==='opening'&&(soon=true); } else if(e.key==='Tab') e.preventDefault(); });
