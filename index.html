@@ -29,6 +29,7 @@ addEventListener('error',e=>{
 <link rel="stylesheet" href="css/ending.css">
 <link rel="stylesheet" href="css/collection.css">
 <link rel="stylesheet" href="css/jar.css">
+<link rel="stylesheet" href="css/papers.css">
 <link rel="stylesheet" href="css/screens.css">
 </head>
 <body>
@@ -70,7 +71,7 @@ addEventListener('error',e=>{
   </div>
   <div id="after"><button id="readall">read all the poems</button><button class="restart">back to the start</button></div>
   <!-- jar -->
-  <button id="jar"></button>
+  <div id="onTable"><button id="jar"></button><button id="capy"></button></div>
   <div id="slip" role="dialog" aria-modal="true" aria-label="Paper strip"><div id="hold"><button id="paper"><span id="ink"></span><span class="sr">fold it back</span></button><i id="bent"></i></div></div>
   <div id="veil"></div>
   <!-- corner -->
@@ -83,6 +84,8 @@ addEventListener('error',e=>{
   <div id="grain"></div>
   <!-- all poems -->
   <div id="collection" role="dialog" aria-label="All the poems" tabindex="-1"></div>
+  <!-- papers she has read -->
+  <div id="keep" role="dialog" aria-modal="true" aria-label="Your papers" tabindex="-1"></div>
   <!-- tap to open -->
   <div id="gate"><span class="vinyl deck"></span><b>for Katrina</b>
     <div id="ask"><button id="tap">tap to open</button><i>best with the sound on</i></div>
@@ -110,6 +113,7 @@ addEventListener('error',e=>{
 <script src="js/pieces.js"></script>
 <script src="js/collection.js"></script>
 <script src="js/send.js"></script>
+<script src="js/papers.js"></script>
 <script src="js/jar.js"></script>
 <script src="js/cat.js"></script>
 <script src="js/touch.js"></script>
