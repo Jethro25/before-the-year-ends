@@ -46,5 +46,6 @@ const STRIPS=[
   "slow is still moving",
   "you don't have to feel ready. you just have to start",
   "you got through every bad day so far. that's a perfect record",
-  "otrp looks good after your name. i can already see it"
+  "otrp looks good after your name. i can already see it",
+  "you know, i believe the eyes are the most beautiful part of a person. i first thought of that looking into yours"
 ];
