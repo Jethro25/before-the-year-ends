@@ -1,0 +1,37 @@
+/* jar and capybara on the table */
+#onTable{inset:0;pointer-events:none}
+#onTable>*{position:absolute;pointer-events:auto}
+#capy{opacity:0;visibility:hidden;transition:opacity 1.8s,visibility 1.8s;touch-action:manipulation}
+#capy.on{opacity:1;visibility:visible}
+body.reading #capy{visibility:hidden}
+#capy svg{display:block;width:100%;height:100%;overflow:visible}
+#capy .breath,#keep .breath{transform-origin:62px 132px;animation:breath 4.6s ease-in-out infinite}
+#capy .eyes,#capy.awake .shut,#keep header .shut{opacity:0}
+#capy .eyes ellipse,#keep .eyes ellipse{fill:#2b160e}
+#capy .eyes circle,#keep .eyes circle{fill:#fff}
+#capy.awake .eyes{opacity:1}
+#capy.hop svg{animation:capyhop .6s ease}
+@keyframes capyhop{35%{transform:translateY(-9%) rotate(-2deg)}70%{transform:translateY(2%) scale(1.03,.97)}}
+#capy .peek{opacity:0;transition:opacity .5s}
+#capy .peek.in{opacity:1}
+#capy span{position:absolute;left:50%;bottom:-15px;translate:-50% 0;rotate:-2deg;white-space:nowrap;padding:3px 7px 2px;font:400 16px/1 var(--hand);color:#4a2c22;background:#f4e7c8;border-radius:2px;box-shadow:0 2px 5px rgba(0,0,0,.45);opacity:0;transition:opacity .8s}
+#capy.has span{opacity:1}
+#capy.up span{bottom:auto;top:-19px}
+
+/* her papers */
+#keep{inset:0;height:var(--sh);z-index:58;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse 90% 50% at 50% 0,rgba(255,186,104,.18),transparent),linear-gradient(rgba(44,26,19,.97),rgba(27,16,13,.98));opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;outline:0}
+#keep.on{opacity:1;visibility:visible}
+#keep .in{max-width:780px;min-height:100%;margin:auto;padding:calc(26px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+#keep header{text-align:center;margin-bottom:26px}
+#keep header svg{display:block;width:92px;height:107px;margin:0 auto 8px}
+#keep h2{font:400 clamp(32px,9vw,42px)/1 var(--hand);color:var(--glow)}
+#keep header p{font:400 22px/1.1 var(--hand);color:#d9c7a4;margin-top:6px}
+#keep ul{list-style:none;width:100%;columns:2 300px;column-gap:22px}
+#keep li{position:relative;break-inside:avoid;display:flex;flex-direction:column;margin:14px 2px 20px;padding:20px 18px 10px;color:#33253f;background:var(--ptex),var(--tint);border-radius:2px;box-shadow:0 7px 16px rgba(0,0,0,.42);animation:unpack .6s ease both}
+@keyframes unpack{from{opacity:0;transform:translateY(-16px) scaleY(.7)}}
+#keep li span{font:400 25px/1.16 var(--hand);overflow-wrap:anywhere}
+#keep li small{align-self:flex-end;font:400 18px/1 var(--hand);color:#6a4a50;margin-top:8px}
+#keep li .tape{left:50%;top:-9px;margin-left:-26px}
+#keep button.shut{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;min-height:48px;margin-top:auto;padding:10px 24px 8px;font:400 24px/1 var(--hand);color:#33253f;background:var(--ptex),#f0e3c4;border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+#slip{touch-action:none}
+@media (prefers-reduced-motion:reduce){#capy .breath,#keep .breath,#keep li,#capy.hop svg{animation:none}}
