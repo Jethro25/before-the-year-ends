@@ -1,6 +1,6 @@
 'use strict';
 
-/* paper strips, the first one always comes out first */
+/* paper strips, the first one always comes out first. add new ones at the end */
 const STRIPS=[
   "ngl, i wanted it to last a little longer, even if i knew for certain it wasn't eternity",
   "you are your own person, and honestly, it adds to your charm!",

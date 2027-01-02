@@ -15,8 +15,9 @@ function frame(now){
   if(back) backStep(dt); const tg=scrollY/U; sp+=(tg-sp)*(RM?1:1-Math.exp(-dt*8)); if(Math.abs(tg-sp)<.0004) sp=tg; const u=sp;
   /* opening */
   if(begun) intro+=dt; if(u>.04&&intro<9&&!going) intro=9; if(intro<6.2) fwOn=intro>.7; else fwOn=false;
-  const tilt=ss(0,1.05,u), W0=$('#words'); cls(W0,'lit',intro>2.4); cls(W0,'soft',intro>7.4); cls($('#hint'),'on',intro>9.4&&u<.12); lamp+=((intro>7.6?1:0)-lamp)*Math.min(1,dt*1.6);
+  const tilt=ss(0,1.05,u), W0=$('#words'); cls(W0,'lit',intro>2.4); cls(W0,'soft',intro>7.4); cls($('#hint'),'on',intro>9.4&&u<.12); lamp+=((intro>litAt()?1:0)-lamp)*Math.min(1,dt*1.6);
   cls($('#hud'),'on',intro>8.6||seen>=0); cls(nap,'on',u>1.7&&!back); cls(nap,'dim',curI>=0&&u>T[curI].r1-.2&&u<T[curI].s1); cls($('#marks'),'on',u>1.7);
+  setTable(u,tilt);
   const fr=u<1.1; setS(bg,'visibility',fr?'visible':'hidden'); setS(W0,'visibility',fr?'visible':'hidden');
   if(fr){ drawFront(clock,now,dt); const o=1-ss(.35,1,u); setS(bg,'opacity',o.toFixed(3)); setS(bg,'transform',RM?'none':`translateY(${(-V*.3*tilt).toFixed(1)}px)`); setS(W0,'opacity',(1-ss(.05,.5,u)).toFixed(3)); setS(W0,'transform',RM?'none':`translateY(${(-V*.3*tilt).toFixed(1)}px)`); }
   setS($('#items'),'opacity',ss(.5,1.05,u).toFixed(3)); setS($('#items'),'visibility',u>.5?'visible':'hidden');
@@ -53,7 +54,7 @@ function frame(now){
     } else Sound.cut(false);
     if(rise<=0||rise<.1) snap(I,u<o.p0?0.01:poems[I].n,u<o.p0?'a':'b');
     pieces.forEach((p,i)=>{ if(i===5) return; const a=i===I&&!p.got?pos[i][3]*ss(.92,1,rise):0; if(a>.03){ const v=pos[i]; if(!p.w){ p.w=p.b.offsetWidth; p.h=p.b.offsetHeight; } p.b.style.transform=`translate(${(v[0]-p.w/2).toFixed(1)}px,${(v[1]-p.h/2).toFixed(1)}px) rotate(${v[2].toFixed(1)}deg)`; p.b.style.opacity=a.toFixed(2); setS(p.b,'visibility','visible'); } else setS(p.b,'visibility','hidden'); });
-  } else { setS(wrap,'visibility','hidden'); Sound.cut(false); }
+  } else { setS(wrap,'visibility','hidden'); Sound.cut(false); for(let i=0;i<5;i++) setS(pieces[i].b,'visibility','hidden'); }
   if(I<4&&u>o.s1) snap(I+1,.01,'a');
   /* send scene */
   const S=I===5?ss(T[5].r0,T[5].r1,u):0; setS($('#send'),'opacity',S.toFixed(3)); setS($('#send'),'visibility',S>0?'visible':'hidden'); if(!RM) setS($('#phone'),'transform',`translateY(${((1-S)*36).toFixed(1)}px)`); if(S>0) typeStep(ln,dt,now);

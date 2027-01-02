@@ -2,7 +2,7 @@
 
 /* jar of paper strips */
 const jarB=$('#jar'),slip=$('#slip'),TINT=['#f6c9d3','#c9dcee','#f5ead0','#cfe3c8'];
-let queue=[],drawn=-1,inJar=STRIPS.length,slipOn='',soon=false;
+let inJar=queue.length||STRIPS.length,slipOn='',soon=false;
 { const r=rng(31),n=STRIPS.length,body='M24 39V45C10 53 10 57 10 67V139Q10 150 21 150H99Q110 150 110 139V67C110 57 110 53 96 45V39';
   let s=''; for(let i=0;i<n;i++){ const row=i/3|0,x=60+(i%3-1)*29+r()*10-5,y=143-row*(70/Math.ceil(n/3))-r()*4,a=r()*44-22,t=TINT[i%4];
     s+=`<g class="bit" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><path d="M-18-6H18V6H-18z" fill="${t}" stroke="rgba(70,48,40,.35)" stroke-width=".8"/><path d="M-18-6H18V-1L-18 0z" fill="#fff" opacity=".35"/><path d="M6-6V6" stroke="rgba(70,48,40,.28)" stroke-width=".8"/></g>`; }
@@ -18,16 +18,35 @@ fill();
 
 /* a free spot on the table, never over the letter or buttons */
 function placeJar(){
-  const L=$('#letter').getBoundingClientRect(),A=$('#after button').getBoundingClientRect(),right=$('#hud').getBoundingClientRect().right,k=.75; let h,x,b,under=false;
-  if(P){ const gap=A.top-L.bottom;
-    if(gap>126){ h=Math.min(gap-22,V>950?170:118); b=A.top-8; x=W*.62-Math.min(W*.4,V*.2)*.41+8-h*k; }
-    else { under=true; h=clamp(V*.21,104,132); b=L.top+17; x=W*.13; } }
-  else { const c=W*.79+Math.min(V*.24,W*.16)*.53; b=V-(V<500?8:22);
-    if(L.left>150){ h=Math.min(V*.225,(L.left-36)/k); x=L.left/2-h*k/2; }
-    else { h=Math.min(V*.27,(right-c-4)/k); x=Math.min(c+8,right-h*k); } }
-  jarB.style.cssText=`left:${x.toFixed(1)}px;top:${(b-h).toFixed(1)}px;width:${(h*k).toFixed(1)}px;height:${h.toFixed(1)}px;z-index:${under?2:4}`;
+  const k=.75,ck=120/140; let h,x,b,under=false,ch,cx,cb;
+  if(!final){ /* opening, one on each side of the journal */
+    if(P){ h=Math.min(W*.31,V*.17); x=W*.985-h*k; b=V*.925; ch=Math.min(W*.2,V*.105); cx=W*.035; cb=V*.785; }
+    else { const low=V<500; h=V*(low?.3:.24); x=W*(low?.655:.64); b=V*.95; ch=V*.2; cx=W*(low?.33:.27); cb=V*.87; } }
+  else {
+    const L=$('#letter').getBoundingClientRect(),A=$('#after button').getBoundingClientRect(),right=$('#hud').getBoundingClientRect().right;
+    if(P){ const gap=A.top-L.bottom; ch=clamp(V*.092,46,100); cx=W*.815; cb=V*.9;
+      if(gap>126){ h=Math.min(gap-22,V>950?170:118); b=A.top-8; x=W*.62-Math.min(W*.4,V*.2)*.41+8-h*k; }
+      else { under=true; h=clamp(V*.21,104,132); b=L.top+17; x=W*.13; ch=h*.74; cx=W*.62; cb=L.top+6; } }
+    else { const c=W*.79+Math.min(V*.24,W*.16)*.53,low=V<500; b=V-(low?8:22); ch=V*(low?.22:.19); cb=V*.94; cx=low?Math.max(6,(W*.41-250-ch*ck)/2):Math.min(W*.885,W-ch*ck-12);
+      if(L.left>150){ h=Math.min(V*.225,(L.left-36)/k); x=L.left/2-h*k/2; }
+      else { h=Math.min(V*.27,(right-c-4)/k); x=Math.min(c+8,right-h*k); } } }
+  /* his tag stays on the screen */
+  const side=Math.max(0,(capyB.lastChild.offsetWidth-ch*ck)/2)+5; cx=clamp(cx,side,W-ch*ck-side);
+  const put=(e,x,y,w,h)=>{ for(const [n,v] of [['left',x],['top',y],['width',w],['height',h]]) e.style[n]=v.toFixed(1)+'px'; e.style.zIndex=under?2:4; };
+  put(jarB,x,b-h,h*k,h); put(capyB,cx,cb-ch,ch*ck,ch); cls(capyB,'up',under);
 }
-function showJar(){ placeJar(); addEventListener('resize',()=>requestAnimationFrame(placeJar)); jarB.classList.add('on'); }
+addEventListener('resize',()=>requestAnimationFrame(()=>{ if(W) placeJar(); }));
+function showJar(){ onTable.style.cssText=''; placeJar(); capyB.style.filter=''; jarB.classList.add('on'); capyB.classList.add('on'); }
+/* on the table in the opening, she doesn't wait as long the next time */
+const litAt=()=>papers.length?2.8:7.6;
+let placed='';
+function setTable(u,tilt){
+  const key=W+'x'+V; if(placed!==key){ placed=key; placeJar(); }
+  const here=u<.45; cls(jarB,'on',here&&intro>litAt()); cls(capyB,'on',here);
+  if(u>1.1) return;
+  setS(onTable,'opacity',(1-ss(.1,.45,u)).toFixed(3)); setS(onTable,'transform',RM||tilt<=0?'none':`translateY(${(-V*.3*tilt).toFixed(1)}px)`);
+  setS(capyB,'filter',lamp>.985?'none':`brightness(${(.48+.52*lamp).toFixed(2)})`);
+}
 
 /* first round starts with the first strip, then all of them shuffle */
 function nextStrip(){
@@ -36,13 +55,13 @@ function nextStrip(){
     if(first){ a.splice(a.indexOf(0),1); a.unshift(0); } else if(a[0]===drawn&&a.length>1) a.push(a.shift());
     queue=a;
   }
-  return drawn=queue.shift();
+  drawn=queue.shift(); keepPaper(drawn); return drawn;
 }
 const paper=$('#paper'),bent=$('#bent'),run=(e,k,ms,ease='ease')=>e.animate(k,{duration:ms,easing:ease,fill:'both'}).finished;
-/* from the jar to the middle of the screen */
-const way=()=>{ const j=jarB.getBoundingClientRect(),x=j.left+j.width/2-W/2,y=j.top+j.height*.26-V/2,z=j.width/120; return {x,y,z,at:(x,y,s,r)=>`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(2)}) rotate(${r}deg)`}; };
+/* from the jar or the backpack to the middle of the screen */
+const way=(e=jarB)=>{ const j=e.getBoundingClientRect(),x=j.left+j.width/2-W/2,y=j.top+j.height*.26-V/2,z=j.width/120; return {x,y,z,at:(x,y,s,r)=>`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(2)}) rotate(${r}deg)`}; };
 async function openStrip(){
-  if(slipOn||!jarB.classList.contains('on')) return; slipOn='opening'; soon=false;
+  if(slipOn||!jarB.classList.contains('on')) return; slipOn='opening'; soon=false; hold(true);
   const t=TINT[(inJar-1)%4],i=nextStrip(); $('#ink').textContent=STRIPS[i]; slip.style.setProperty('--tint',t);
   cls(jarB,'busy',true);
   if(RM){ inJar--; fill(); slip.classList.add('on'); paper.focus({preventScroll:true}); await run(paper,[{opacity:0},{opacity:1}],500); }
@@ -63,11 +82,13 @@ async function closeStrip(){
     Sound.rustle(); $('#ink').animate([{opacity:1},{opacity:0}],{duration:200,fill:'both'});
     await run(paper,[{clipPath:'inset(0% 0%)'},{clipPath:'inset(calc(50% - 15px) 0%)',offset:.55},{clipPath:'inset(calc(50% - 15px) calc(50% - 44px))'}],460,'ease-in-out');
     paper.style.visibility='hidden'; bent.style.visibility='visible'; slip.classList.remove('on');
-    const g=way(); await run(bent,[{transform:g.at(0,0,2.4,0),opacity:1},{transform:g.at(g.x*.8,g.y-g.z*34,g.z*1.2,-10),opacity:1,offset:.68},{transform:g.at(g.x,g.y+g.z*44,g.z,12),opacity:0}],820,'cubic-bezier(.45,0,.5,1)');
-    bent.style.visibility='hidden'; jarB.classList.remove('open');
+    const g=way(capyB),x=g.x+capyB.offsetWidth*.34; jarB.classList.remove('open'); capyB.classList.add('awake');
+    /* into the backpack */
+    await run(bent,[{transform:g.at(0,0,2.4,0),opacity:1},{transform:g.at(x*.85,g.y-46,1.5,-10),opacity:1,offset:.66},{transform:g.at(x,g.y+6,.5,70),opacity:.2}],900,'cubic-bezier(.45,0,.5,1)');
+    bent.style.visibility='hidden'; capyB.classList.add('hop'); setTimeout(()=>capyB.classList.remove('hop','awake'),1100);
   }
   for(const e of [paper,bent,$('#ink')]) e.getAnimations().forEach(a=>a.cancel()); paper.style.visibility='';
-  if(!inJar) inJar=STRIPS.length; fill(); cls(jarB,'busy',false); slipOn=''; jarB.focus({preventScroll:true});
+  if(!inJar) inJar=STRIPS.length; fill(); fillPack(); cls(jarB,'busy',false); slipOn=''; hold(false); jarB.focus({preventScroll:true});
 }
 jarB.onclick=openStrip; slip.onclick=closeStrip;
 addEventListener('keydown',e=>{ if(!slipOn) return; if(e.key==='Escape'){ e.preventDefault(); slipOn==='open'?closeStrip():slipOn==='opening'&&(soon=true); } else if(e.key==='Tab') e.preventDefault(); });

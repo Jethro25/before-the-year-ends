@@ -23,6 +23,6 @@ $('#items').innerHTML=`
 <svg id="cat" viewBox="0 0 160 112">${CAT}</svg>`;
 const catEl=$('#cat'); catEl.addEventListener('click',()=>{ catEl.classList.remove('stir'); void catEl.getBoundingClientRect(); catEl.classList.add('stir'); setTimeout(()=>catEl.classList.remove('stir'),1100); });
 const art=(d,w,h)=>{ const m=new Image(); m.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w*4}" height="${h*4}" viewBox="0 0 ${w} ${h}">${d}</svg>`); return m; };
-const pastryImg=art(PASTRY,94,62), bunnyImg=art(BUNNY,64,100), capyImg=art(CAPY,120,140); bunnyImg.onload=()=>{ leaves[4].snap=''; };
+const pastryImg=art(PASTRY,94,62), bunnyImg=art(BUNNY,64,100); bunnyImg.onload=()=>{ leaves[4].snap=''; };
 const ready=m=>m.complete&&m.naturalWidth>0;
 const catImg=new Image(); catImg.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="336" viewBox="0 0 160 112">${CAT}</svg>`);

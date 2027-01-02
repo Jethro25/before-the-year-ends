@@ -97,8 +97,6 @@ function drawFront(t,now,dt){
   const cw=P?104:170, cx=final?(P?W*.02:W*.07):(P?W*.06:W*.16), cy=final&&P?V*.83:ty-cw*.36;
   if(ready(bunnyImg)){ const w=final?(P?50:62):(P?38:62),h=w*100/64,x=final?(P?W*.13:W*.64):(P?W*.375:W*.315),y=final?(P?V*.835-h*.9:V*.74-h):ty+10*k-h; c.drawImage(bunnyImg,x,y,w,h); }
   if(catImg.complete&&catImg.naturalWidth){ const b=RM?0:Math.sin(t*1.35)*.012; c.drawImage(catImg,cx,cy-cw*.7*b,cw,cw*.7*(1+b)); }
-  if(ready(capyImg)){ const low=!P&&V<500,h=final?(P?clamp(V*.092,46,100):V*(low?.22:.19)):(P?W*.2:V*.2),w=h*120/140,b=RM?0:Math.sin(t*1.2+1)*.01;
-    const x=final?(P?W*.815:low?Math.max(6,(W*.41-250-w)/2):Math.min(W*.885,W-w-12)):(P?W*.035:W*(low?.33:.27)),y=V*(final?(P?.9:.94):(P?.785:.87)); c.drawImage(capyImg,x,y-h*(1+b),w,h*(1+b)); }
   if(ready(pastryImg)){ const w=final?(P?88:112):(P?54:88),x=final?(P?W*.05:W*.605):(P?W*.655:W*.685),y=final?(P?V*.92:V*.85):ty+3*k; c.drawImage(pastryImg,x,y,w,w*62/94); }
   if(final) drawCup(c,P?W*.62:W*.79,P?V*.83:V*.73,P?Math.min(W*.4,V*.2):Math.min(V*.24,W*.16),t,true);
   else drawCup(c,P?W*.55:W*.62,ty-16*k,P?46:74,t,false);
