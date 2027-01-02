@@ -36,5 +36,15 @@ const STRIPS=[
   "even the moon takes a few nights off. you can too",
   "someone's day will get easier someday because you chose to study this",
   "Kodie is guarding this jar. he fell asleep, but he's guarding it",
-  "some people are a quick read. you're the kind i'd read slowly"
+  "some people are a quick read. you're the kind i'd read slowly",
+  "nobody's keeping score. put it down for today",
+  "you can be a work in progress and still be someone's favorite person",
+  "hampter with little glasses supports you",
+  "grade 6 us would be so loud about this",
+  "you don't owe anyone a perfect version of you",
+  "you've finished hard things before. this is just the next one",
+  "slow is still moving",
+  "you don't have to feel ready. you just have to start",
+  "you got through every bad day so far. that's a perfect record",
+  "otrp looks good after your name. i can already see it"
 ];
