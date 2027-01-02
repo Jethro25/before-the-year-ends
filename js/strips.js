@@ -20,5 +20,17 @@ const STRIPS=[
   "i hope your next journal runs out of pages from all the good days",
   "if you were in a museum, i'd be the guy who gets told it's closing time",
   "i hope every café you find has good matcha, fresh pastries, a quiet corner, and an outlet that works",
-  "in the pursuit of a better life, please don't forget to enjoy the days too!"
+  "in the pursuit of a better life, please don't forget to enjoy the days too!",
+  "if peonies and hydrangeas had a favorite person, i think it would be you",
+  "somewhere out there is a matcha that's almost as good as your company",
+  "Kodie read this first. he said it's true",
+  "Kodie packed this one himself, please excuse the wrinkles",
+  "Kodie says you've been doing great. he doesn't say that to everyone",
+  "hydrangeas change color depending on where they grow. i hope you're always somewhere that brings out your best",
+  "if today was heavy, leave some of it here. the jar has space",
+  "you don't even have to try, and that's the unfair part",
+  "pretty is a small word for you, but it's a good place to start",
+  "being around you feels like finally finding a seat in a full café",
+  "everything you choose looks like you, even your flowers",
+  "Kodie wanted to write you a compliment, but he couldn't pick just one"
 ];
