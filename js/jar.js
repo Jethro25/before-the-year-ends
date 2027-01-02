@@ -38,7 +38,7 @@ function placeJar(){
 addEventListener('resize',()=>requestAnimationFrame(()=>{ if(W) placeJar(); }));
 function showJar(){ onTable.style.cssText=''; placeJar(); capyB.style.filter=''; jarB.classList.add('on'); capyB.classList.add('on'); }
 /* on the table in the opening, she doesn't wait as long the next time */
-const litAt=()=>papers.length?2.8:7.6;
+let early=false; const litAt=()=>(early=early||papers.length>0)?2.8:7.6;
 let placed='';
 function setTable(u,tilt){
   const key=W+'x'+V; if(placed!==key){ placed=key; placeJar(); }
