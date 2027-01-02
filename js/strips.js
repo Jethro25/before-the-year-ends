@@ -28,10 +28,9 @@ const STRIPS=[
   "Kodie says you've been doing great. he doesn't say that to everyone",
   "hydrangeas change color depending on where they grow. i hope you're always somewhere that brings out your best",
   "if today was heavy, leave some of it here. the jar has space",
-  "you don't even have to try, and that's the unfair part",
+  "it's okay to stop in the middle of something, just bookmark it and return later",
   "pretty is a small word for you, but it's a good place to start",
   "being around you feels like finally finding a seat in a full café",
   "everything you choose looks like you, even your flowers",
-  "Kodie wanted to write you a compliment, but he couldn't pick just one",
-  "it's okay to stop in the middle of something, just bookmark it and return later"
+  "Kodie wanted to write you a compliment, but he couldn't pick just one"
 ];
