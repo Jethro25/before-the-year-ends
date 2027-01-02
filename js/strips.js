@@ -32,5 +32,9 @@ const STRIPS=[
   "pretty is a small word for you, but it's a good place to start",
   "being around you feels like finally finding a seat in a full café",
   "everything you choose looks like you, even your flowers",
-  "Kodie wanted to write you a compliment, but he couldn't pick just one"
+  "Kodie wanted to write you a compliment, but he couldn't pick just one",
+  "even the moon takes a few nights off. you can too",
+  "someone's day will get easier someday because you chose to study this",
+  "Kodie is guarding this jar. he fell asleep, but he's guarding it",
+  "some people are a quick read. you're the kind i'd read slowly"
 ];
