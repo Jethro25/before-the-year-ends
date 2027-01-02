@@ -70,24 +70,24 @@ async function openStrip(){
     inJar--; fill(); Sound.rustle(); slip.classList.add('on'); paper.style.visibility='hidden'; bent.style.visibility='visible';
     const g=way(); await run(bent,[{transform:g.at(g.x,g.y+g.z*40,g.z,-14),opacity:0},{transform:g.at(g.x,g.y-g.z*20,g.z*1.1,-6),opacity:1,offset:.25},{transform:g.at(g.x*.3,g.y*.25-16,2,8),opacity:1,offset:.75},{transform:g.at(0,0,2.4,0),opacity:1}],1050,'cubic-bezier(.4,.1,.3,1)');
     paper.style.visibility=''; bent.style.visibility='hidden'; paper.focus({preventScroll:true}); Sound.rustle();
-    $('#ink').animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:900,fill:'backwards'});
-    await run(paper,[{clipPath:'inset(calc(50% - 15px) calc(50% - 44px))'},{clipPath:'inset(calc(50% - 15px) 0%)',offset:.42},{clipPath:'inset(0% 0%)'}],620,'ease-in-out');
+    /* the words are part of the paper, no fade of their own */
+    await run(paper,[{clipPath:'inset(calc(50% - 15px) calc(50% - 44px))'},{clipPath:'inset(calc(50% - 15px) 0%)',offset:.42},{clipPath:'inset(-40px -40px)'}],620,'ease-in-out');
   }
-  slipOn='open'; if(soon) closeStrip();
+  paper.getAnimations().forEach(a=>a.cancel()); slipOn='open'; if(soon) closeStrip();
 }
 async function closeStrip(){
   if(slipOn!=='open') return; slipOn='closing';
   if(RM){ await run(paper,[{opacity:1},{opacity:0}],400); slip.classList.remove('on'); }
   else {
-    Sound.rustle(); $('#ink').animate([{opacity:1},{opacity:0}],{duration:200,fill:'both'});
-    await run(paper,[{clipPath:'inset(0% 0%)'},{clipPath:'inset(calc(50% - 15px) 0%)',offset:.55},{clipPath:'inset(calc(50% - 15px) calc(50% - 44px))'}],460,'ease-in-out');
+    Sound.rustle();
+    await run(paper,[{clipPath:'inset(-40px -40px)'},{clipPath:'inset(calc(50% - 15px) 0%)',offset:.55},{clipPath:'inset(calc(50% - 15px) calc(50% - 44px))'}],460,'ease-in-out');
     paper.style.visibility='hidden'; bent.style.visibility='visible'; slip.classList.remove('on');
     const g=way(capyB),x=g.x+capyB.offsetWidth*.34; jarB.classList.remove('open'); capyB.classList.add('awake');
     /* into the backpack */
     await run(bent,[{transform:g.at(0,0,2.4,0),opacity:1},{transform:g.at(x*.85,g.y-46,1.5,-10),opacity:1,offset:.66},{transform:g.at(x,g.y+6,.5,70),opacity:.2}],900,'cubic-bezier(.45,0,.5,1)');
     bent.style.visibility='hidden'; capyB.classList.add('hop'); setTimeout(()=>capyB.classList.remove('hop','awake'),1100);
   }
-  for(const e of [paper,bent,$('#ink')]) e.getAnimations().forEach(a=>a.cancel()); paper.style.visibility='';
+  for(const e of [paper,bent]) e.getAnimations().forEach(a=>a.cancel()); paper.style.visibility='';
   inJar=queue.length||N; fill(); fillPack(); cls(jarB,'busy',false); slipOn=''; hold(false); jarB.focus({preventScroll:true});
 }
 jarB.onclick=openStrip; slip.onclick=closeStrip;
